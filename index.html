@@ -76,7 +76,7 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> PDF Guide</span>
-                <a href="unit1-notes.pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                <a href="unit1-notes.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
                     Download Free
                 </a>
             </div>
@@ -94,7 +94,7 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> PDF Guide</span>
-                <a href="unit2-physics-revision-key.pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                <a href="unit2-physics-revision-key.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
                     Download Free
                 </a>
             </div>
@@ -112,7 +112,7 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> PDF Guide</span>
-                <a href="unit3-physics-revision-key.pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                <a href="unit3-physics-revision-key.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
                     Download Free
                 </a>
             </div>
@@ -130,7 +130,7 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> PDF Guide</span>
-                <a href="unit4-physics-revision-key.pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                <a href="unit4-physics-revision-key.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
                     Download Free
                 </a>
             </div>
@@ -148,7 +148,7 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> PDF Guide</span>
-                <a href="unit5-physics-revision-key.pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                <a href="unit5-physics-revision-key.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
                     Download Free
                 </a>
             </div>
@@ -166,7 +166,7 @@
             </div>
             <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
                 <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> Practice Set</span>
-                <a href="important-questions.pdf" target="_blank" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                <a href="important-questions.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
                     Download Free
                 </a>
             </div>
@@ -209,6 +209,10 @@
         </div>
 
     </div>
+
+    <div id="emptyState" class="hidden text-center py-12 text-slate-500 text-sm">
+        No matching resources found. Try another search word or switch tabs.
+    </div>
 </main>
 
 <!-- FOOTER -->
@@ -243,7 +247,7 @@
 
             <div class="space-y-1">
                 <label class="block font-medium text-slate-700 text-xs">Send payment screenshot & get password via WhatsApp:</label>
-                <a href="https://wa.me/97517468982" target="_blank" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl transition shadow-sm text-sm">
+                <a href="https://wa.me/97517468982" target="_blank" rel="noopener noreferrer" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl transition shadow-sm text-sm">
                     <i class="fa-brands fa-whatsapp mr-1.5"></i> Send Screenshot on WhatsApp
                 </a>
             </div>
@@ -275,33 +279,42 @@
 </div>
 
 <script>
-    function switchTab(category) {
+    let activeCategory = 'all';
+
+    function updateVisibility() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
         const cards = document.querySelectorAll('.resource-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+            const matchesQuery = !query || card.innerText.toLowerCase().includes(query);
+            const show = matchesCategory && matchesQuery;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visibleCount++;
+        });
+
+        const emptyState = document.getElementById('emptyState');
+        if (emptyState) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+    }
+
+    function switchTab(category) {
+        activeCategory = category;
         ['all', 'units', 'questions', 'mock'].forEach(cat => {
             const btn = document.getElementById(`btn-${cat}`);
-            if(cat === category) {
+            if (cat === category) {
                 btn.className = "px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
             } else {
                 btn.className = "px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
             }
         });
-
-        cards.forEach(card => {
-            if(category === 'all' || card.dataset.category === category) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
-            }
-        });
+        updateVisibility();
     }
 
     function filterResources() {
-        const query = document.getElementById('searchInput').value.toLowerCase();
-        const cards = document.querySelectorAll('.resource-card');
-        cards.forEach(card => {
-            const text = card.innerText.toLowerCase();
-            card.style.display = text.includes(query) ? 'flex' : 'none';
-        });
+        updateVisibility();
     }
 
     function openMBoBModal(name, price) {
