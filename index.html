@@ -1,138 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nye Kham Rigpa 12 - Class 12 Physics Study Hub</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
-
-<!-- HEADER -->
-<header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div class="flex items-center space-x-3">
-            <div class="bg-indigo-700 p-2.5 rounded-lg text-yellow-400 text-xl font-bold">
-                <i class="fa-solid fa-atom"></i>
-            </div>
-            <div>
-                <h1 class="text-xl font-extrabold tracking-tight">Nye Kham Rigpa 12</h1>
-                <p class="text-xs text-indigo-200">Class 12 Physics Unit Hub (Bhutan Curriculum)</p>
-            </div>
-        </div>
-        <div class="flex items-center gap-3">
-            <button onclick="openRequestModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-4 py-2 rounded-xl text-sm transition shadow-sm">
-                <i class="fa-solid fa-paper-plane mr-1.5"></i> Request Note
-            </button>
-        </div>
-    </div>
-</header>
-
-<!-- HERO SECTION -->
-<section class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 text-white py-12 px-4 text-center">
-    <div class="max-w-3xl mx-auto space-y-4">
-        <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Class 12 Science • BHSEC & Cambridge Aligned</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Units</h2>
-        <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Access unit study notes, unit revision question keys, question banks, and MBoB-verified mock exam papers across all 5 units.
-        </p>
-        <div class="pt-4 max-w-md mx-auto">
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
-                    <i class="fa-solid fa-search"></i>
-                </span>
-                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search units, topics, revision Qs, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- MAIN CONTENT -->
-<main class="max-w-7xl mx-auto px-4 py-8 flex-grow w-full">
-
-    <!-- CATEGORY TABS -->
-    <div class="flex justify-center mb-8 border-b border-slate-200 pb-4 overflow-x-auto">
-        <div class="inline-flex bg-slate-200 p-1 rounded-xl text-sm font-medium whitespace-nowrap">
-            <button onclick="switchTab('all')" id="btn-all" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">All Resources</button>
-            <button onclick="switchTab('units')" id="btn-units" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Notes</button>
-            <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Revision Qs</button>
-            <button onclick="switchTab('mock')" id="btn-mock" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Paid Mock Exam Papers</button>
-        </div>
-    </div>
-
-    <!-- CARDS GRID -->
-    <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-
-    <div id="emptyState" class="hidden text-center py-12 text-slate-500 text-sm">
-        No matching resources found. Try another search word or switch tabs.
-    </div>
-</main>
-
-<!-- FOOTER -->
-<footer class="bg-slate-900 text-slate-400 text-xs py-8 mt-12 text-center border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 space-y-2">
-        <p class="text-slate-300 font-medium">Nye Kham Rigpa Physics Hub — Dedicated to Class 12 Science Students in Bhutan</p>
-        <p>&copy; 2026 Sangaypnjr120@gmail.com. All rights reserved.</p>
-    </div>
-</footer>
-
-<!-- MBOB PAYMENT MODAL -->
-<div id="mbobModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
-        <div class="flex justify-between items-center border-b pb-3">
-            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-qrcode text-indigo-600"></i> MBoB Manual Payment
-            </h3>
-            <button onclick="closeMBoBModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
-        </div>
-        <div class="space-y-3 text-sm text-slate-600">
-            <p>You are purchasing: <b id="modalItemName" class="text-slate-900"></b></p>
-            <p>Amount to Transfer: <b id="modalItemPrice" class="text-amber-600 font-bold"></b> Nu.</p>
-
-            <div class="bg-slate-100 p-4 rounded-xl text-center space-y-2 border border-slate-200">
-                <img src="mbob-qr.jpeg" alt="ePay QR Code" class="w-32 h-32 mx-auto rounded-lg mb-2 object-contain">
-                <div class="bg-indigo-900 text-white py-2 px-4 rounded-lg font-mono text-xs">
-                   MBoB Account: <strong>10103079301</strong>
-                </div>
-                <p class="text-xs text-slate-500">Scan using your MBoB app, transfer the exact amount, and take a screenshot.</p>
-            </div>
-
-            <div class="space-y-1">
-                <label class="block font-medium text-slate-700 text-xs">Send payment screenshot & get password via WhatsApp:</label>
-                <a href="https://wa.me/97517468982" target="_blank" rel="noopener noreferrer" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl transition shadow-sm text-sm">
-                    <i class="fa-brands fa-whatsapp mr-1.5"></i> Send Screenshot on WhatsApp
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- REQUEST NOTE MODAL -->
-<div id="requestModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
-        <div class="flex justify-between items-center border-b pb-3">
-            <h3 class="font-bold text-lg text-slate-900">Request a Note or Mock Paper</h3>
-            <button onclick="closeRequestModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
-        </div>
-        <form action="https://formspree.io/f/your-form-id" method="POST" class="space-y-3 text-sm">
-            <div>
-                <label class="block font-medium text-slate-700 mb-1">Your Name & Class</label>
-                <input type="text" name="name" required placeholder="e.g. Sonam Dorji, Class 12 Science" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
-            </div>
-            <div>
-                <label class="block font-medium text-slate-700 mb-1">What specific unit or mock paper do you need?</label>
-                <textarea name="request" required rows="3" placeholder="Describe the topic..." class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl transition shadow-sm">
-                Submit Request
-            </button>
-        </form>
-    </div>
-</div>
-
-<script>
-    const unitsData = [
+const unitsData = [
         {
             num: 1,
             badge: "Unit 1 Notes",
@@ -142,7 +8,7 @@
             desc: "Detailed unit notes covering periodic motion, SHM velocity/acceleration, energy conservation, simple pendulum, and resonance.",
             revDesc: "Unit 1 revision questions and answer key covering SHM kinematics, restoring force, pendulum periods, and resonance.",
             notesFile: "unit1-notes.pdf",
-            revFile: "Unit1-physics-revision-key.pdf",
+            revFile: "unit1-physics-revision-key.pdf",
             unitQ: "At what displacement from the equilibrium position is kinetic energy equal to potential energy in SHM of amplitude A?",
             unitA: "At x = ±A/√2.",
             revQ: "A simple pendulum has a time period of 2.0 s where g = 9.8 m/s². Find its approximate length.",
@@ -157,7 +23,7 @@
             desc: "Unit notes covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
             revDesc: "Unit 2 revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
             notesFile: "unit2-notes.pdf",
-            revFile: "Unit2-physics-revision-key.pdf",
+            revFile: "unit2-physics-revision-key.pdf",
             unitQ: "State Bernoulli's equation for steady, incompressible, non-viscous fluid flow.",
             unitA: "P + ½ρv² + ρgh = constant along a streamline.",
             revQ: "How does rms molecular speed change if absolute Kelvin temperature is multiplied by 4?",
@@ -172,7 +38,7 @@
             desc: "Comprehensive unit notes on Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
             revDesc: "Unit 3 revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
             notesFile: "unit3-notes.pdf",
-            revFile: "Unit3-physics-revision-key.pdf",
+            revFile: "unit3-physics-revision-key.pdf",
             unitQ: "What is the total electric flux through a closed Gaussian surface enclosing net charge q?",
             unitA: "Φ_E = q / ε₀.",
             revQ: "What is the resonant angular frequency of a series LCR circuit?",
@@ -187,7 +53,7 @@
             desc: "Unit notes covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and Einstein's photoelectric effect.",
             revDesc: "Unit 4 revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
             notesFile: "unit4-notes.pdf",
-            revFile: "Unit4-physics-revision-key.pdf",
+            revFile: "unit4-physics-revision-key.pdf",
             unitQ: "How does Young's double-slit fringe width β = λD/d change if screen distance D is doubled?",
             unitA: "Fringe width β also doubles.",
             revQ: "Write Einstein's photoelectric equation for maximum photoelectron kinetic energy.",
@@ -202,210 +68,10 @@
             desc: "Unit notes on the standard model, nanotechnology, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
             revDesc: "Unit 5 revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
             notesFile: "unit5-notes.pdf",
-            revFile: "Unit5-physics-revision-key.pdf",
+            revFile: "unit5-physics-revision-key.pdf",
             unitQ: "What is the main difference between nuclear fission and nuclear fusion?",
             unitA: "Fission splits a heavy nucleus into lighter nuclei; fusion combines light nuclei into a heavier nucleus.",
             revQ: "How is escape speed v_e near Earth's surface related to orbital speed v_o just above the atmosphere?",
             revA: "v_e = √2 · v_o ≈ 1.414 v_o."
         }
     ];
-
-    function buildAllCards() {
-        const grid = document.getElementById('resourceGrid');
-        let html = '';
-
-        // 1. Unit Notes Cards (Units 1–5)
-        unitsData.forEach(u => {
-            html += `
-            <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
-                <div class="p-6 space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.badge}</span>
-                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
-                    </div>
-                    <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
-                    <p class="text-slate-600 text-sm">${u.desc}</p>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-indigo-700 mr-1">Unit Q:</span>${u.unitQ}</p>
-                            <button type="button" id="uq-btn-${u.num}" onclick="toggleBox('uq-ans-${u.num}', 'uq-btn-${u.num}')" class="shrink-0 text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 bg-white border border-indigo-200 px-2 py-1 rounded-lg transition">
-                                Answer
-                            </button>
-                        </div>
-                        <div id="uq-ans-${u.num}" class="hidden text-xs text-slate-700 bg-white border-l-2 border-indigo-500 pl-2.5 py-1.5 rounded-r">
-                            ${u.unitA}
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-slate-500 truncate" title="${u.notesFile}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${u.notesFile}</span>
-                    <a href="${u.notesFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Download Free
-                    </a>
-                </div>
-            </div>`;
-        });
-
-        // 2. Unit Revision Question Cards (Unit1-physics-revision-key.pdf .. Unit5-physics-revision-key.pdf)
-        unitsData.forEach(u => {
-            html += `
-            <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
-                <div class="p-6 space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.revBadge}</span>
-                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
-                    </div>
-                    <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
-                    <p class="text-slate-600 text-sm">${u.revDesc}</p>
-                    <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 space-y-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-emerald-800 mr-1">Revision Q:</span>${u.revQ}</p>
-                            <button type="button" id="rq-btn-${u.num}" onclick="toggleBox('rq-ans-${u.num}', 'rq-btn-${u.num}')" class="shrink-0 text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 bg-white border border-emerald-200 px-2 py-1 rounded-lg transition">
-                                Key
-                            </button>
-                        </div>
-                        <div id="rq-ans-${u.num}" class="hidden text-xs text-slate-700 bg-white border-l-2 border-emerald-600 pl-2.5 py-1.5 rounded-r">
-                            ${u.revA}
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-slate-500 truncate" title="${u.revFile}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${u.revFile}</span>
-                    <a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Revision Key
-                    </a>
-                </div>
-            </div>`;
-        });
-
-        // 3. Question Bank Card
-        html += `
-        <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
-            <div class="p-6 space-y-3">
-                <div class="flex justify-between items-start">
-                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Question Bank</span>
-                    <span class="text-xs text-slate-400 font-medium">All Units</span>
-                </div>
-                <h3 class="font-bold text-lg text-slate-900">Unit-Wise Important Board Questions & Numericals</h3>
-                <p class="text-slate-600 text-sm">Curated list of high-weightage conceptual questions, derivations, and numerical problem sets mapped directly to instructional guide revision lists.</p>
-            </div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> Practice Set</span>
-                <a href="important-questions.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                    Download Free
-                </a>
-            </div>
-        </div>`;
-
-        // 4. Paid Mock Exam Cards
-        html += `
-        <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden ring-1 ring-amber-500/30" data-category="mock">
-            <div class="p-6 space-y-3">
-                <div class="flex justify-between items-start">
-                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Paid Mock Paper</span>
-                    <span class="text-xs font-bold text-amber-600">Nu. 50</span>
-                </div>
-                <h3 class="font-bold text-lg text-slate-900">Class 12 Physics Full Board Mock Paper 1 + Solutions</h3>
-                <p class="text-slate-600 text-sm">Simulated board trial exam paper formulated according to standard module weightages with step-by-step marking schemes.</p>
-            </div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs text-slate-500"><i class="fa-solid fa-lock mr-1 text-amber-600"></i> MBoB Verified</span>
-                <button onclick="openMBoBModal('Class 12 Physics Mock Paper 1', '50')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5">
-                    <i class="fa-solid fa-qrcode"></i> Buy via MBoB
-                </button>
-            </div>
-        </div>
-
-        <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden ring-1 ring-amber-500/30" data-category="mock">
-            <div class="p-6 space-y-3">
-                <div class="flex justify-between items-start">
-                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Paid Mock Paper</span>
-                    <span class="text-xs font-bold text-amber-600">Nu. 100</span>
-                </div>
-                <h3 class="font-bold text-lg text-slate-900">Class 12 Physics Full Board Mock Paper 2 + Solutions</h3>
-                <p class="text-slate-600 text-sm">Advanced practice trial test featuring challenging numerical breakdowns and conceptual derivations for top-tier student preparation.</p>
-            </div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs text-slate-500"><i class="fa-solid fa-lock mr-1 text-amber-600"></i> MBoB Verified</span>
-                <button onclick="openMBoBModal('Class 12 Physics Mock Paper 2', '100')" class="bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5">
-                    <i class="fa-solid fa-qrcode"></i> Buy via MBoB
-                </button>
-            </div>
-        </div>`;
-
-        grid.innerHTML = html;
-    }
-
-    let activeCategory = 'all';
-
-    function updateVisibility() {
-        const query = document.getElementById('searchInput').value.toLowerCase().trim();
-        const cards = document.querySelectorAll('.resource-card');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-            const matchesQuery = !query || card.innerText.toLowerCase().includes(query);
-            const show = matchesCategory && matchesQuery;
-            card.style.display = show ? 'flex' : 'none';
-            if (show) visibleCount++;
-        });
-
-        const emptyState = document.getElementById('emptyState');
-        if (emptyState) {
-            emptyState.classList.toggle('hidden', visibleCount > 0);
-        }
-    }
-
-    function switchTab(category) {
-        activeCategory = category;
-        ['all', 'units', 'questions', 'mock'].forEach(cat => {
-            const btn = document.getElementById(`btn-${cat}`);
-            if (cat === category) {
-                btn.className = "px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
-            } else {
-                btn.className = "px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
-            }
-        });
-        updateVisibility();
-    }
-
-    function filterResources() {
-        updateVisibility();
-    }
-
-    function toggleBox(ansId, btnId) {
-        const ans = document.getElementById(ansId);
-        const btn = document.getElementById(btnId);
-        if (!ans || !btn) return;
-        const isHidden = ans.classList.contains('hidden');
-        ans.classList.toggle('hidden', !isHidden);
-        btn.innerText = isHidden ? 'Hide' : 'Show';
-    }
-
-    function openMBoBModal(name, price) {
-        document.getElementById('modalItemName').innerText = name;
-        document.getElementById('modalItemPrice').innerText = price;
-        document.getElementById('mbobModal').classList.remove('hidden');
-        document.getElementById('mbobModal').classList.add('flex');
-    }
-
-    function closeMBoBModal() {
-        document.getElementById('mbobModal').classList.remove('flex');
-        document.getElementById('mbobModal').classList.add('hidden');
-    }
-
-    function openRequestModal() {
-        document.getElementById('requestModal').classList.remove('hidden');
-        document.getElementById('requestModal').classList.add('flex');
-    }
-
-    function closeRequestModal() {
-        document.getElementById('requestModal').classList.remove('flex');
-        document.getElementById('requestModal').classList.add('hidden');
-    }
-
-    buildAllCards();
-</script>
-</body>
-</html>
