@@ -35,14 +35,14 @@
         <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">5 Units • Chapter 1 to Chapter 13</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Chapters</h2>
         <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Browse all 13 individual chapters (Chapter 1 to Chapter 13) with topics on screen, chapter questions, separate practice questions, unit guides, and MBoB-verified mock exam papers.
+            Browse all 13 individual chapters (Chapter 1 to Chapter 13) with topics on screen, chapter questions, unit revision questions, unit notes, and MBoB-verified mock exam papers.
         </p>
         <div class="pt-4 max-w-md mx-auto">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                     <i class="fa-solid fa-search"></i>
                 </span>
-                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search Chapter 1–13, topics, questions, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search Chapter 1–13, unit revision Qs, notes, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
             </div>
         </div>
     </div>
@@ -56,7 +56,7 @@
         <div class="inline-flex bg-slate-200 p-1 rounded-xl text-sm font-medium whitespace-nowrap">
             <button onclick="switchTab('all')" id="btn-all" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">All Resources</button>
             <button onclick="switchTab('chapters')" id="btn-chapters" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Chapter 1–13</button>
-            <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Practice Qs (13 Chapters)</button>
+            <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Revision & Practice Qs</button>
             <button onclick="switchTab('units')" id="btn-units" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">5 Units Notes</button>
             <button onclick="switchTab('mock')" id="btn-mock" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Paid Mock Exam Papers</button>
         </div>
@@ -133,41 +133,84 @@
 </div>
 
 <script>
-    const unitCards = [
+    const unitRevisionCards = [
+        {
+            badge: "Unit 1 Revision Qs",
+            sub: "Newtonian Mechanics • Ch 1–2",
+            title: "Unit 1 Revision Questions & Key: Oscillations & SHM",
+            desc: "Unit revision questions and answer key covering periodic motion, SHM kinematics/energy, simple pendulum, and resonance.",
+            file: "Unit1-physics-revision-key.pdf"
+        },
+        {
+            badge: "Unit 2 Revision Qs",
+            sub: "Thermal & Fluids • Ch 3–5",
+            title: "Unit 2 Revision Questions & Key: Fluids & Kinetic Theory",
+            desc: "Unit revision questions and answer key covering surface tension, viscosity, Bernoulli's principle, and kinetic theory of gases.",
+            file: "Unit2-physics-revision-key.pdf"
+        },
+        {
+            badge: "Unit 3 Revision Qs",
+            sub: "Electricity & Magnetism • Ch 6–8",
+            title: "Unit 3 Revision Questions & Key: Electrostatics, DC & AC",
+            desc: "Unit revision questions and answer key covering Gauss's law, capacitors, Kirchhoff's laws, induction, and LCR circuits.",
+            file: "Unit3-physics-revision-key.pdf"
+        },
+        {
+            badge: "Unit 4 Revision Qs",
+            sub: "Waves & Optics • Ch 9–11",
+            title: "Unit 4 Revision Questions & Key: Optics & Quantum Physics",
+            desc: "Unit revision questions and answer key covering ray optics, interference/diffraction, photoelectric effect, and matter waves.",
+            file: "Unit4-physics-revision-key.pdf"
+        },
+        {
+            badge: "Unit 5 Revision Qs",
+            sub: "Nuclear & Space • Ch 12–13",
+            title: "Unit 5 Revision Questions & Key: Nuclear, Nano & Satellites",
+            desc: "Unit revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellites.",
+            file: "Unit5-physics-revision-key.pdf"
+        }
+    ];
+
+    const unitNotesCards = [
         {
             badge: "Unit 1 Notes",
             sub: "Newtonian Mechanics",
-            title: "Oscillations & Simple Harmonic Motion",
-            desc: "Unit guide covering Chapter 1 and Chapter 2.",
-            file: "unit1-notes.pdf"
+            title: "Oscillations & Simple Harmonic Motion (Unit Notes)",
+            desc: "Unit study notes covering Chapter 1 and Chapter 2.",
+            file: "unit1-notes.pdf",
+            revFile: "Unit1-physics-revision-key.pdf"
         },
         {
             badge: "Unit 2 Notes",
             sub: "Thermal & Fluids",
-            title: "Fluid Mechanics & Kinetic Theory of Gases",
-            desc: "Unit guide covering Chapter 3, Chapter 4, and Chapter 5.",
-            file: "unit2-physics-revision-key.pdf"
+            title: "Fluid Mechanics & Kinetic Theory of Gases (Unit Notes)",
+            desc: "Unit study notes covering Chapter 3, Chapter 4, and Chapter 5.",
+            file: "unit2-notes.pdf",
+            revFile: "Unit2-physics-revision-key.pdf"
         },
         {
             badge: "Unit 3 Notes",
             sub: "Electricity & Magnetism",
-            title: "Electrostatics, Capacitors & AC Circuits",
-            desc: "Unit guide covering Chapter 6, Chapter 7, and Chapter 8.",
-            file: "unit3-physics-revision-key.pdf"
+            title: "Electrostatics, Capacitors & AC Circuits (Unit Notes)",
+            desc: "Unit study notes covering Chapter 6, Chapter 7, and Chapter 8.",
+            file: "unit3-notes.pdf",
+            revFile: "Unit3-physics-revision-key.pdf"
         },
         {
             badge: "Unit 4 Notes",
             sub: "Waves & Optics",
-            title: "Ray Optics, Wave Optics & Quantum Physics",
-            desc: "Unit guide covering Chapter 9, Chapter 10, and Chapter 11.",
-            file: "unit4-physics-revision-key.pdf"
+            title: "Ray Optics, Wave Optics & Quantum Physics (Unit Notes)",
+            desc: "Unit study notes covering Chapter 9, Chapter 10, and Chapter 11.",
+            file: "unit4-notes.pdf",
+            revFile: "Unit4-physics-revision-key.pdf"
         },
         {
             badge: "Unit 5 Notes",
             sub: "Nuclear & Space",
-            title: "Particle Physics, Nuclear Energy & Satellites",
-            desc: "Unit guide covering Chapter 12 and Chapter 13.",
-            file: "unit5-physics-revision-key.pdf"
+            title: "Particle Physics, Nuclear Energy & Satellites (Unit Notes)",
+            desc: "Unit study notes covering Chapter 12 and Chapter 13.",
+            file: "unit5-notes.pdf",
+            revFile: "Unit5-physics-revision-key.pdf"
         }
     ];
 
@@ -175,7 +218,7 @@
         {
             num: 1, label: "Chapter 1", unitLabel: "Unit 1",
             title: "Chapter 1: Periodic & Oscillatory Motion",
-            file: "chapter1-notes.pdf", unitFile: "unit1-notes.pdf",
+            file: "chapter1-notes.pdf", revFile: "Unit1-physics-revision-key.pdf",
             topics: [
                 "Periodic motion vs. oscillatory motion",
                 "Restoring force (F = -kx) & SHM differential equation",
@@ -201,7 +244,7 @@
         {
             num: 2, label: "Chapter 2", unitLabel: "Unit 1",
             title: "Chapter 2: Energy, Pendulum & Resonance",
-            file: "chapter2-notes.pdf", unitFile: "unit1-notes.pdf",
+            file: "chapter2-notes.pdf", revFile: "Unit1-physics-revision-key.pdf",
             topics: [
                 "Kinetic & potential energy exchange in SHM",
                 "Simple pendulum period (T = 2π√(L/g))",
@@ -227,7 +270,7 @@
         {
             num: 3, label: "Chapter 3", unitLabel: "Unit 2",
             title: "Chapter 3: Surface Tension & Capillarity",
-            file: "chapter3-notes.pdf", unitFile: "unit2-physics-revision-key.pdf",
+            file: "chapter3-notes.pdf", revFile: "Unit2-physics-revision-key.pdf",
             topics: [
                 "Cohesive & adhesive forces and surface tension",
                 "Angle of contact & wetting vs. non-wetting liquids",
@@ -253,7 +296,7 @@
         {
             num: 4, label: "Chapter 4", unitLabel: "Unit 2",
             title: "Chapter 4: Viscosity & Fluid Dynamics",
-            file: "chapter4-notes.pdf", unitFile: "unit2-physics-revision-key.pdf",
+            file: "chapter4-notes.pdf", revFile: "Unit2-physics-revision-key.pdf",
             topics: [
                 "Viscosity, velocity gradient & Stokes' law",
                 "Terminal velocity in a viscous medium",
@@ -279,7 +322,7 @@
         {
             num: 5, label: "Chapter 5", unitLabel: "Unit 2",
             title: "Chapter 5: Kinetic Theory of Gases",
-            file: "chapter5-notes.pdf", unitFile: "unit2-physics-revision-key.pdf",
+            file: "chapter5-notes.pdf", revFile: "Unit2-physics-revision-key.pdf",
             topics: [
                 "Postulates of kinetic theory of ideal gases",
                 "Gas pressure & average translational kinetic energy",
@@ -305,7 +348,7 @@
         {
             num: 6, label: "Chapter 6", unitLabel: "Unit 3",
             title: "Chapter 6: Electrostatics & Gauss's Law",
-            file: "chapter6-notes.pdf", unitFile: "unit3-physics-revision-key.pdf",
+            file: "chapter6-notes.pdf", revFile: "Unit3-physics-revision-key.pdf",
             topics: [
                 "Coulomb's law, superposition & electric field",
                 "Electric flux & Gauss's law applications",
@@ -331,7 +374,7 @@
         {
             num: 7, label: "Chapter 7", unitLabel: "Unit 3",
             title: "Chapter 7: Capacitors & Current Electricity",
-            file: "chapter7-notes.pdf", unitFile: "unit3-physics-revision-key.pdf",
+            file: "chapter7-notes.pdf", revFile: "Unit3-physics-revision-key.pdf",
             topics: [
                 "Capacitance, dielectrics & series/parallel capacitors",
                 "Drift velocity, current density, Ohm's law & resistivity",
@@ -357,7 +400,7 @@
         {
             num: 8, label: "Chapter 8", unitLabel: "Unit 3",
             title: "Chapter 8: Electromagnetic Induction & AC",
-            file: "chapter8-notes.pdf", unitFile: "unit3-physics-revision-key.pdf",
+            file: "chapter8-notes.pdf", revFile: "Unit3-physics-revision-key.pdf",
             topics: [
                 "Faraday's laws, Lenz's law & induced EMF",
                 "Self-inductance, mutual inductance & transformers",
@@ -383,7 +426,7 @@
         {
             num: 9, label: "Chapter 9", unitLabel: "Unit 4",
             title: "Chapter 9: Ray Optics & Optical Instruments",
-            file: "chapter9-notes.pdf", unitFile: "unit4-physics-revision-key.pdf",
+            file: "chapter9-notes.pdf", revFile: "Unit4-physics-revision-key.pdf",
             topics: [
                 "Spherical mirrors & refraction at curved surfaces",
                 "Lens formula & lens maker's formula",
@@ -409,7 +452,7 @@
         {
             num: 10, label: "Chapter 10", unitLabel: "Unit 4",
             title: "Chapter 10: Wave Optics (Interference & Diffraction)",
-            file: "chapter10-notes.pdf", unitFile: "unit4-physics-revision-key.pdf",
+            file: "chapter10-notes.pdf", revFile: "Unit4-physics-revision-key.pdf",
             topics: [
                 "Huygens' wavelets & principle",
                 "Young's double-slit experiment & fringe width (β = λD/d)",
@@ -435,7 +478,7 @@
         {
             num: 11, label: "Chapter 11", unitLabel: "Unit 4",
             title: "Chapter 11: Photoelectric Effect & Matter Waves",
-            file: "chapter11-notes.pdf", unitFile: "unit4-physics-revision-key.pdf",
+            file: "chapter11-notes.pdf", revFile: "Unit4-physics-revision-key.pdf",
             topics: [
                 "Threshold frequency, work function & stopping potential",
                 "Einstein's photoelectric equation",
@@ -461,7 +504,7 @@
         {
             num: 12, label: "Chapter 12", unitLabel: "Unit 5",
             title: "Chapter 12: Particle, Nano & Nuclear Physics",
-            file: "chapter12-notes.pdf", unitFile: "unit5-physics-revision-key.pdf",
+            file: "chapter12-notes.pdf", revFile: "Unit5-physics-revision-key.pdf",
             topics: [
                 "Elementary particles & nanotechnology concepts",
                 "Mass defect (Δm) & binding energy per nucleon",
@@ -487,7 +530,7 @@
         {
             num: 13, label: "Chapter 13", unitLabel: "Unit 5",
             title: "Chapter 13: Gravitation & Satellite Motion",
-            file: "chapter13-notes.pdf", unitFile: "unit5-physics-revision-key.pdf",
+            file: "chapter13-notes.pdf", revFile: "Unit5-physics-revision-key.pdf",
             topics: [
                 "Newton's law of gravitation & gravitational field/potential",
                 "Orbital velocity & time period of satellites",
@@ -556,7 +599,7 @@
         const grid = document.getElementById('resourceGrid');
         let html = '';
 
-        // 1. All 13 Individual Chapter Cards (Chapter 1 to Chapter 13) with topics & 6 Chapter Qs each
+        // 1. All 13 Individual Chapter Cards (Chapter 1 to Chapter 13)
         thirteenChapters.forEach(ch => {
             const topicItems = ch.topics.map(t => `<li>${t}</li>`).join('');
             html += `
@@ -590,7 +633,28 @@
             </div>`;
         });
 
-        // 2. Separate 13 Chapter Practice Question Cards (6 Practice Qs per chapter)
+        // 2. Unit Revision Question Cards (Unit1-physics-revision-key.pdf .. Unit5-physics-revision-key.pdf)
+        unitRevisionCards.forEach(rev => {
+            html += `
+            <div class="resource-card bg-white rounded-2xl border border-amber-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${rev.badge}</span>
+                        <span class="text-xs text-slate-400 font-medium">${rev.sub}</span>
+                    </div>
+                    <h3 class="font-bold text-base text-slate-900">${rev.title}</h3>
+                    <p class="text-slate-600 text-xs leading-relaxed">${rev.desc}</p>
+                </div>
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono text-slate-500 truncate" title="${rev.file}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${rev.file}</span>
+                    <a href="${rev.file}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                        Revision Qs
+                    </a>
+                </div>
+            </div>`;
+        });
+
+        // 3. Separate 13 Chapter Practice Question Cards (6 Practice Qs per chapter)
         thirteenChapters.forEach(ch => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
@@ -612,15 +676,15 @@
                 </div>
                 <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
                     <span class="text-xs text-slate-500"><i class="fa-solid fa-pen-to-square mr-1 text-emerald-600"></i> ${ch.label} Practice</span>
-                    <a href="${ch.unitFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
-                        ${ch.unitLabel} Key
+                    <a href="${ch.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                        ${ch.unitLabel} Rev Key
                     </a>
                 </div>
             </div>`;
         });
 
-        // 3. 5 Unit Cards
-        unitCards.forEach(u => {
+        // 4. 5 Unit Notes Cards
+        unitNotesCards.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
                 <div class="p-6 space-y-3">
@@ -631,16 +695,18 @@
                     <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
                     <p class="text-slate-600 text-sm">${u.desc}</p>
                 </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> Unit PDF</span>
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-3 py-2 rounded-lg transition">
+                        Revision Qs
+                    </a>
                     <a href="${u.file}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Download Free
+                        Unit Notes PDF
                     </a>
                 </div>
             </div>`;
         });
 
-        // 4. Paid Mock Exam Cards
+        // 5. Paid Mock Exam Cards
         html += `
         <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden ring-1 ring-amber-500/30" data-category="mock">
             <div class="p-6 space-y-3">
