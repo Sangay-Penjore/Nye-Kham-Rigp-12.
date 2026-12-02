@@ -32,17 +32,17 @@
 <!-- HERO SECTION -->
 <section class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 text-white py-12 px-4 text-center">
     <div class="max-w-3xl mx-auto space-y-4">
-        <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">5 Units • 13 Chapters • Chapter Qs & Practice Qs</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Units & Chapters</h2>
+        <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">5 Units • Chapter 1 to Chapter 13</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Chapters</h2>
         <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Browse all 5 units, 13 chapter cards with chapter questions, separate chapter-wise practice questions, PDF guides, and MBoB-verified mock exam papers.
+            Browse all 13 individual chapters (Chapter 1 to Chapter 13) with chapter topics on screen, chapter questions, separate practice questions, unit guides, and MBoB-verified mock exam papers.
         </p>
         <div class="pt-4 max-w-md mx-auto">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                     <i class="fa-solid fa-search"></i>
                 </span>
-                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search units, 13 chapters, chapter Qs, practice Qs, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search Chapter 1–13, topics, questions, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
             </div>
         </div>
     </div>
@@ -55,7 +55,7 @@
     <div class="flex justify-center mb-8 border-b border-slate-200 pb-4 overflow-x-auto">
         <div class="inline-flex bg-slate-200 p-1 rounded-xl text-sm font-medium whitespace-nowrap">
             <button onclick="switchTab('all')" id="btn-all" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">All Resources</button>
-            <button onclick="switchTab('chapters')" id="btn-chapters" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">13 Chapters & Chapter Qs</button>
+            <button onclick="switchTab('chapters')" id="btn-chapters" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Chapter 1–13</button>
             <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Practice Qs (13 Chapters)</button>
             <button onclick="switchTab('units')" id="btn-units" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">5 Units Notes</button>
             <button onclick="switchTab('mock')" id="btn-mock" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Paid Mock Exam Papers</button>
@@ -138,35 +138,35 @@
             badge: "Unit 1 Notes",
             sub: "Newtonian Mechanics",
             title: "Oscillations & Simple Harmonic Motion",
-            desc: "Unit guide covering periodic motion, SHM velocity/acceleration, energy conservation, simple pendulum, and resonance.",
+            desc: "Unit guide covering Chapter 1 and Chapter 2.",
             file: "unit1-notes.pdf"
         },
         {
             badge: "Unit 2 Notes",
             sub: "Thermal & Fluids",
             title: "Fluid Mechanics & Kinetic Theory of Gases",
-            desc: "Unit guide covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
+            desc: "Unit guide covering Chapter 3, Chapter 4, and Chapter 5.",
             file: "unit2-physics-revision-key.pdf"
         },
         {
             badge: "Unit 3 Notes",
             sub: "Electricity & Magnetism",
             title: "Electrostatics, Capacitors & AC Circuits",
-            desc: "Unit guide covering Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
+            desc: "Unit guide covering Chapter 6, Chapter 7, and Chapter 8.",
             file: "unit3-physics-revision-key.pdf"
         },
         {
             badge: "Unit 4 Notes",
             sub: "Waves & Optics",
             title: "Ray Optics, Wave Optics & Quantum Physics",
-            desc: "Unit guide covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and photoelectric effect.",
+            desc: "Unit guide covering Chapter 9, Chapter 10, and Chapter 11.",
             file: "unit4-physics-revision-key.pdf"
         },
         {
             badge: "Unit 5 Notes",
             sub: "Nuclear & Space",
             title: "Particle Physics, Nuclear Energy & Satellites",
-            desc: "Unit guide covering particle & nanophysics, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
+            desc: "Unit guide covering Chapter 12 and Chapter 13.",
             file: "unit5-physics-revision-key.pdf"
         }
     ];
@@ -174,10 +174,16 @@
     const thirteenChapters = [
         {
             num: 1,
+            label: "Chapter 1",
             unitLabel: "Unit 1",
             title: "Chapter 1: Periodic & Oscillatory Motion",
-            file: "unit1-notes.pdf",
-            desc: "Periodic vs. oscillatory motion, restoring force (F = -kx), and SHM differential equation.",
+            file: "chapter1-notes.pdf",
+            unitFile: "unit1-notes.pdf",
+            topics: [
+                "Periodic motion vs. oscillatory motion",
+                "Restoring force (F = -kx) & SHM differential equation",
+                "Displacement, velocity, acceleration & phase"
+            ],
             chapterQ: "State the defining condition for a particle to execute simple harmonic motion.",
             chapterA: "Restoring acceleration is directly proportional to displacement and directed toward equilibrium (a = -ω²x).",
             practiceQ: "A particle executes SHM with period T = 2.0 s. Find its angular frequency ω and maximum acceleration if amplitude is 0.05 m.",
@@ -185,21 +191,33 @@
         },
         {
             num: 2,
+            label: "Chapter 2",
             unitLabel: "Unit 1",
             title: "Chapter 2: Energy, Pendulum & Resonance",
-            file: "unit1-notes.pdf",
-            desc: "Kinetic/potential energy exchange, simple pendulum period (T = 2π√(L/g)), damping, and resonance.",
+            file: "chapter2-notes.pdf",
+            unitFile: "unit1-notes.pdf",
+            topics: [
+                "Kinetic & potential energy exchange in SHM",
+                "Simple pendulum period (T = 2π√(L/g))",
+                "Damped oscillations, forced oscillations & resonance"
+            ],
             chapterQ: "At what displacement from mean position is kinetic energy equal to potential energy in SHM?",
             chapterA: "At x = ±A/√2.",
             practiceQ: "Calculate the length of a simple pendulum that has a time period of 2.0 s where g = 9.8 m/s².",
-            practiceA: "T = 2π√(L/g)  ⇒  L = gT²/(4π²) = 9.8 × 4 / (4π²) ≈ 0.993 m."
+            practiceA: "L = gT²/(4π²) = 9.8 × 4 / (4π²) ≈ 0.993 m."
         },
         {
             num: 3,
+            label: "Chapter 3",
             unitLabel: "Unit 2",
             title: "Chapter 3: Surface Tension & Capillarity",
-            file: "unit2-physics-revision-key.pdf",
-            desc: "Surface tension, angle of contact, excess pressure in drops/bubbles, and capillary rise/fall.",
+            file: "chapter3-notes.pdf",
+            unitFile: "unit2-physics-revision-key.pdf",
+            topics: [
+                "Cohesive & adhesive forces and surface tension",
+                "Angle of contact & wetting vs. non-wetting liquids",
+                "Excess pressure in drops/bubbles & capillary rise"
+            ],
             chapterQ: "What determines whether a liquid rises or falls inside a narrow capillary tube?",
             chapterA: "The angle of contact θ: acute (< 90°) gives capillary rise; obtuse (> 90°) gives depression.",
             practiceQ: "Compare the excess pressure inside a soap bubble of radius R with that inside a liquid drop of the same radius R.",
@@ -207,10 +225,16 @@
         },
         {
             num: 4,
+            label: "Chapter 4",
             unitLabel: "Unit 2",
             title: "Chapter 4: Viscosity & Fluid Dynamics",
-            file: "unit2-physics-revision-key.pdf",
-            desc: "Viscous drag, Stokes' law, terminal velocity, equation of continuity, and Bernoulli's principle.",
+            file: "chapter4-notes.pdf",
+            unitFile: "unit2-physics-revision-key.pdf",
+            topics: [
+                "Viscosity, velocity gradient & Stokes' law",
+                "Terminal velocity in a viscous medium",
+                "Equation of continuity (A₁v₁ = A₂v₂) & Bernoulli's principle"
+            ],
             chapterQ: "State Bernoulli's equation for steady, incompressible, non-viscous flow.",
             chapterA: "P + ½ρv² + ρgh = constant along a streamline.",
             practiceQ: "Water flows horizontally through a pipe that narrows from area 4.0 × 10⁻⁴ m² to 1.0 × 10⁻⁴ m². If initial speed is 1.5 m/s, find speed in the narrow section.",
@@ -218,21 +242,33 @@
         },
         {
             num: 5,
+            label: "Chapter 5",
             unitLabel: "Unit 2",
             title: "Chapter 5: Kinetic Theory of Gases",
-            file: "unit2-physics-revision-key.pdf",
-            desc: "Ideal gas kinetic model, pressure interpretation, degrees of freedom, and rms molecular speed.",
+            file: "chapter5-notes.pdf",
+            unitFile: "unit2-physics-revision-key.pdf",
+            topics: [
+                "Postulates of kinetic theory of ideal gases",
+                "Gas pressure & average translational kinetic energy",
+                "Degrees of freedom & rms molecular speed"
+            ],
             chapterQ: "How does rms speed change when absolute Kelvin temperature is multiplied by 4?",
             chapterA: "Since v_rms ∝ √T, it doubles (2×).",
-            practiceQ: "How does average translational kinetic energy of an ideal gas molecule depend on gas mass or molar mass at fixed temperature T?",
+            practiceQ: "How does average translational kinetic energy of an ideal gas molecule depend on molar mass at fixed temperature T?",
             practiceA: "Average translational KE = (3/2)k_BT depends only on temperature T, not molecular mass."
         },
         {
             num: 6,
+            label: "Chapter 6",
             unitLabel: "Unit 3",
             title: "Chapter 6: Electrostatics & Gauss's Law",
-            file: "unit3-physics-revision-key.pdf",
-            desc: "Coulomb's law, electric field, electric flux, Gauss's theorem applications, and electric potential.",
+            file: "chapter6-notes.pdf",
+            unitFile: "unit3-physics-revision-key.pdf",
+            topics: [
+                "Coulomb's law, superposition & electric field",
+                "Electric flux & Gauss's law applications",
+                "Electric potential & equipotential surfaces"
+            ],
             chapterQ: "What is the total electric flux through a closed surface enclosing charge q?",
             chapterA: "Φ_E = q / ε₀.",
             practiceQ: "Two point charges +4 μC and -4 μC are separated by 0.20 m in vacuum. Find the electric field at the midpoint between them.",
@@ -240,10 +276,16 @@
         },
         {
             num: 7,
+            label: "Chapter 7",
             unitLabel: "Unit 3",
             title: "Chapter 7: Capacitors & Current Electricity",
-            file: "unit3-physics-revision-key.pdf",
-            desc: "Parallel-plate capacitors with dielectrics, drift velocity, Ohm's law, resistivity, and Kirchhoff's laws.",
+            file: "chapter7-notes.pdf",
+            unitFile: "unit3-physics-revision-key.pdf",
+            topics: [
+                "Capacitance, dielectrics & series/parallel capacitors",
+                "Drift velocity, current density, Ohm's law & resistivity",
+                "Kirchhoff's junction & loop laws"
+            ],
             chapterQ: "Which conservation laws underlie Kirchhoff's junction rule and loop rule?",
             chapterA: "Charge conservation (junction rule) and energy/potential conservation (loop rule).",
             practiceQ: "Three identical 6 μF capacitors are connected in series. Find the equivalent capacitance.",
@@ -251,10 +293,16 @@
         },
         {
             num: 8,
+            label: "Chapter 8",
             unitLabel: "Unit 3",
             title: "Chapter 8: Electromagnetic Induction & AC",
-            file: "unit3-physics-revision-key.pdf",
-            desc: "Faraday's & Lenz's laws, self/mutual induction, reactance, impedance, and series LCR resonance.",
+            file: "chapter8-notes.pdf",
+            unitFile: "unit3-physics-revision-key.pdf",
+            topics: [
+                "Faraday's laws, Lenz's law & induced EMF",
+                "Self-inductance, mutual inductance & transformers",
+                "Reactance, impedance & series LCR resonance"
+            ],
             chapterQ: "What is the resonant angular frequency of a series LCR circuit?",
             chapterA: "ω₀ = 1 / √(LC), where X_L = X_C.",
             practiceQ: "Magnetic flux through a 50-turn coil changes from 0.08 Wb to 0.02 Wb in 0.20 s. Find the magnitude of induced EMF.",
@@ -262,21 +310,33 @@
         },
         {
             num: 9,
+            label: "Chapter 9",
             unitLabel: "Unit 4",
             title: "Chapter 9: Ray Optics & Optical Instruments",
-            file: "unit4-physics-revision-key.pdf",
-            desc: "Mirror/lens formulas, refraction at curved surfaces, lens maker's formula, prisms, and telescopes.",
+            file: "chapter9-notes.pdf",
+            unitFile: "unit4-physics-revision-key.pdf",
+            topics: [
+                "Spherical mirrors & refraction at curved surfaces",
+                "Lens formula & lens maker's formula",
+                "Prism refraction, dispersion, microscopes & telescopes"
+            ],
             chapterQ: "Write the lens maker's formula for a thin lens in air.",
             chapterA: "1/f = (n - 1)(1/R₁ - 1/R₂).",
             practiceQ: "An object is placed 30 cm in front of a convex lens of focal length +20 cm. Find the image distance v.",
-            practiceA: "1/v - 1/(-30) = 1/20  ⇒  1/v = 1/20 - 1/30 = 1/60  ⇒  v = +60 cm (real image on far side)."
+            practiceA: "1/v - 1/(-30) = 1/20  ⇒  1/v = 1/20 - 1/30 = 1/60  ⇒  v = +60 cm."
         },
         {
             num: 10,
+            label: "Chapter 10",
             unitLabel: "Unit 4",
             title: "Chapter 10: Wave Optics (Interference & Diffraction)",
-            file: "unit4-physics-revision-key.pdf",
-            desc: "Huygens' principle, Young's double-slit fringe width (β = λD/d), diffraction, and polarization.",
+            file: "chapter10-notes.pdf",
+            unitFile: "unit4-physics-revision-key.pdf",
+            topics: [
+                "Huygens' wavelets & principle",
+                "Young's double-slit experiment & fringe width (β = λD/d)",
+                "Single-slit diffraction & polarization"
+            ],
             chapterQ: "How does fringe width β change if screen distance D is doubled?",
             chapterA: "Fringe width β also doubles.",
             practiceQ: "In Young's double-slit experiment with λ = 600 nm, slit spacing d = 0.30 mm, and D = 1.5 m, find fringe width β.",
@@ -284,32 +344,50 @@
         },
         {
             num: 11,
+            label: "Chapter 11",
             unitLabel: "Unit 4",
             title: "Chapter 11: Photoelectric Effect & Matter Waves",
-            file: "unit4-physics-revision-key.pdf",
-            desc: "Threshold frequency, stopping potential, Einstein's photoelectric equation, and de Broglie wavelength.",
+            file: "chapter11-notes.pdf",
+            unitFile: "unit4-physics-revision-key.pdf",
+            topics: [
+                "Threshold frequency, work function & stopping potential",
+                "Einstein's photoelectric equation",
+                "de Broglie wavelength (λ = h/p)"
+            ],
             chapterQ: "Write Einstein's photoelectric equation.",
             chapterA: "K_max = hf - φ₀ (or hf = φ₀ + eV_s).",
-            practiceQ: "If an electron is accelerated through a potential difference V, write the shortcut formula for its de Broglie wavelength λ.",
-            practiceA: "λ = h / √(2meV) (approx. 1.227 / √V nm for electrons)."
+            practiceQ: "Write the de Broglie wavelength expression for a particle of momentum p.",
+            practiceA: "λ = h / p (where h is Planck's constant)."
         },
         {
             num: 12,
+            label: "Chapter 12",
             unitLabel: "Unit 5",
             title: "Chapter 12: Particle, Nano & Nuclear Physics",
-            file: "unit5-physics-revision-key.pdf",
-            desc: "Elementary particles, nanotechnology overview, mass defect, binding energy, fission, and fusion.",
+            file: "chapter12-notes.pdf",
+            unitFile: "unit5-physics-revision-key.pdf",
+            topics: [
+                "Elementary particles & nanotechnology concepts",
+                "Mass defect (Δm) & binding energy per nucleon",
+                "Nuclear fission & nuclear fusion"
+            ],
             chapterQ: "What is the main difference between nuclear fission and nuclear fusion?",
-            chapterA: "Fission splits a heavy nucleus into lighter ones; fusion joins light nuclei into a heavier nucleus.",
+            chapterA: "Fission splits a heavy nucleus into lighter nuclei; fusion joins light nuclei into a heavier nucleus.",
             practiceQ: "A nuclear reaction releases 180 MeV of energy. Express this energy in joules (1 eV = 1.6 × 10⁻¹⁹ J).",
             practiceA: "E = 180 × 10⁶ × 1.6 × 10⁻¹⁹ J = 2.88 × 10⁻¹¹ J."
         },
         {
             num: 13,
+            label: "Chapter 13",
             unitLabel: "Unit 5",
             title: "Chapter 13: Gravitation & Satellite Motion",
-            file: "unit5-physics-revision-key.pdf",
-            desc: "Newton's law of gravitation, gravitational potential energy, orbital speed, and escape speed.",
+            file: "chapter13-notes.pdf",
+            unitFile: "unit5-physics-revision-key.pdf",
+            topics: [
+                "Newton's law of gravitation & gravitational field/potential",
+                "Orbital velocity & time period of satellites",
+                "Escape speed & geostationary/polar orbits"
+            ],
             chapterQ: "Write the formula for orbital speed of a satellite at radius r around mass M.",
             chapterA: "v_o = √(GM / r).",
             practiceQ: "How is escape speed v_e near Earth's surface related to orbital speed v_o just above the atmosphere (r ≈ R_E)?",
@@ -321,41 +399,24 @@
         const grid = document.getElementById('resourceGrid');
         let html = '';
 
-        // 1. 5 Unit Cards
-        unitCards.forEach(u => {
-            html += `
-            <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
-                <div class="p-6 space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.badge}</span>
-                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
-                    </div>
-                    <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
-                    <p class="text-slate-600 text-sm">${u.desc}</p>
-                </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> Unit PDF</span>
-                    <a href="${u.file}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Download Free
-                    </a>
-                </div>
-            </div>`;
-        });
-
-        // 2. 13 Chapter Cards with Chapter Question
+        // 1. All 13 Individual Chapter Cards (Chapter 1 to Chapter 13) with topics on screen
         thirteenChapters.forEach(ch => {
+            const topicItems = ch.topics.map(t => `<li>${t}</li>`).join('');
             html += `
             <div class="resource-card bg-white rounded-2xl border border-indigo-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="chapters">
                 <div class="p-6 space-y-3">
                     <div class="flex justify-between items-start">
-                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Chapter ${ch.num} • Chapter Q</span>
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${ch.label}</span>
                         <span class="text-xs text-slate-400 font-medium">${ch.unitLabel}</span>
                     </div>
                     <h3 class="font-bold text-base text-slate-900">${ch.title}</h3>
-                    <p class="text-slate-600 text-xs leading-relaxed">${ch.desc}</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Topics Covered</p>
+                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">${topicItems}</ul>
+                    </div>
                     <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 space-y-1.5">
                         <div class="flex items-start justify-between gap-2">
-                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-indigo-700 mr-1">Chapter Q:</span>${ch.chapterQ}</p>
+                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-indigo-700 mr-1">${ch.label} Q:</span>${ch.chapterQ}</p>
                             <button type="button" id="chq-btn-${ch.num}" onclick="toggleBox('chq-ans-${ch.num}', 'chq-btn-${ch.num}')" class="shrink-0 text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 bg-white border border-indigo-200 px-2 py-1 rounded-lg transition">
                                 Answer
                             </button>
@@ -365,22 +426,22 @@
                         </div>
                     </div>
                 </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${ch.unitLabel} PDF</span>
-                    <a href="${ch.file}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Open Notes
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono text-slate-500 truncate" title="${ch.file}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${ch.file}</span>
+                    <a href="${ch.file}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                        ${ch.label} PDF
                     </a>
                 </div>
             </div>`;
         });
 
-        // 3. 13 Separate Practice Question Cards (one per chapter)
+        // 2. Separate 13 Chapter Practice Question Cards (Chapter 1 to Chapter 13)
         thirteenChapters.forEach(ch => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
                 <div class="p-6 space-y-3">
                     <div class="flex justify-between items-start">
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Chapter ${ch.num} • Practice Q</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${ch.label} • Practice Q</span>
                         <span class="text-xs text-slate-400 font-medium">${ch.unitLabel}</span>
                     </div>
                     <h3 class="font-bold text-base text-slate-900">${ch.title}</h3>
@@ -396,10 +457,31 @@
                         </div>
                     </div>
                 </div>
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-500"><i class="fa-solid fa-pen-to-square mr-1 text-emerald-600"></i> ${ch.label} Practice</span>
+                    <a href="${ch.unitFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                        ${ch.unitLabel} Key
+                    </a>
+                </div>
+            </div>`;
+        });
+
+        // 3. 5 Unit Cards
+        unitCards.forEach(u => {
+            html += `
+            <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.badge}</span>
+                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
+                    <p class="text-slate-600 text-sm">${u.desc}</p>
+                </div>
                 <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                    <span class="text-xs text-slate-500"><i class="fa-solid fa-pen-to-square mr-1 text-emerald-600"></i> Practice Problem</span>
-                    <a href="${ch.file}" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Reference PDF
+                    <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> Unit PDF</span>
+                    <a href="${u.file}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                        Download Free
                     </a>
                 </div>
             </div>`;
