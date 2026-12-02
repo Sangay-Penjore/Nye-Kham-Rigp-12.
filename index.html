@@ -18,7 +18,7 @@
             </div>
             <div>
                 <h1 class="text-xl font-extrabold tracking-tight">Nye Kham Rigpa 12</h1>
-                <p class="text-xs text-indigo-200">Class 12 Physics Hub • 5 Units & 13 Chapters (Bhutan Curriculum)</p>
+                <p class="text-xs text-indigo-200">Class 12 Physics Unit Hub (Bhutan Curriculum)</p>
             </div>
         </div>
         <div class="flex items-center gap-3">
@@ -32,17 +32,17 @@
 <!-- HERO SECTION -->
 <section class="bg-gradient-to-br from-indigo-900 via-indigo-800 to-blue-900 text-white py-12 px-4 text-center">
     <div class="max-w-3xl mx-auto space-y-4">
-        <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">5 Units • Chapter 1 to Chapter 13</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Chapters</h2>
+        <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Class 12 Science • BHSEC & Cambridge Aligned</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Units</h2>
         <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Browse all 13 individual chapters (Chapter 1 to Chapter 13) with topics on screen, chapter questions, unit revision questions, unit notes, and MBoB-verified mock exam papers.
+            Access unit study notes, unit revision question keys, question banks, and MBoB-verified mock exam papers across all 5 units.
         </p>
         <div class="pt-4 max-w-md mx-auto">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                     <i class="fa-solid fa-search"></i>
                 </span>
-                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search Chapter 1–13, unit revision Qs, notes, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search units, topics, revision Qs, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
             </div>
         </div>
     </div>
@@ -55,9 +55,8 @@
     <div class="flex justify-center mb-8 border-b border-slate-200 pb-4 overflow-x-auto">
         <div class="inline-flex bg-slate-200 p-1 rounded-xl text-sm font-medium whitespace-nowrap">
             <button onclick="switchTab('all')" id="btn-all" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">All Resources</button>
-            <button onclick="switchTab('chapters')" id="btn-chapters" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Chapter 1–13</button>
-            <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Revision & Practice Qs</button>
-            <button onclick="switchTab('units')" id="btn-units" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">5 Units Notes</button>
+            <button onclick="switchTab('units')" id="btn-units" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Notes</button>
+            <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Revision Qs</button>
             <button onclick="switchTab('mock')" id="btn-mock" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Paid Mock Exam Papers</button>
         </div>
     </div>
@@ -122,7 +121,7 @@
                 <input type="text" name="name" required placeholder="e.g. Sonam Dorji, Class 12 Science" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none">
             </div>
             <div>
-                <label class="block font-medium text-slate-700 mb-1">What specific unit, chapter, or mock paper do you need?</label>
+                <label class="block font-medium text-slate-700 mb-1">What specific unit or mock paper do you need?</label>
                 <textarea name="request" required rows="3" placeholder="Describe the topic..." class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
             </div>
             <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl transition shadow-sm">
@@ -133,558 +132,90 @@
 </div>
 
 <script>
-    const unitRevisionCards = [
+    const unitsData = [
         {
-            badge: "Unit 1 Revision Qs",
-            sub: "Newtonian Mechanics • Ch 1–2",
-            title: "Unit 1 Revision Questions & Key: Oscillations & SHM",
-            desc: "Unit revision questions and answer key covering periodic motion, SHM kinematics/energy, simple pendulum, and resonance.",
-            file: "Unit1-physics-revision-key.pdf"
-        },
-        {
-            badge: "Unit 2 Revision Qs",
-            sub: "Thermal & Fluids • Ch 3–5",
-            title: "Unit 2 Revision Questions & Key: Fluids & Kinetic Theory",
-            desc: "Unit revision questions and answer key covering surface tension, viscosity, Bernoulli's principle, and kinetic theory of gases.",
-            file: "Unit2-physics-revision-key.pdf"
-        },
-        {
-            badge: "Unit 3 Revision Qs",
-            sub: "Electricity & Magnetism • Ch 6–8",
-            title: "Unit 3 Revision Questions & Key: Electrostatics, DC & AC",
-            desc: "Unit revision questions and answer key covering Gauss's law, capacitors, Kirchhoff's laws, induction, and LCR circuits.",
-            file: "Unit3-physics-revision-key.pdf"
-        },
-        {
-            badge: "Unit 4 Revision Qs",
-            sub: "Waves & Optics • Ch 9–11",
-            title: "Unit 4 Revision Questions & Key: Optics & Quantum Physics",
-            desc: "Unit revision questions and answer key covering ray optics, interference/diffraction, photoelectric effect, and matter waves.",
-            file: "Unit4-physics-revision-key.pdf"
-        },
-        {
-            badge: "Unit 5 Revision Qs",
-            sub: "Nuclear & Space • Ch 12–13",
-            title: "Unit 5 Revision Questions & Key: Nuclear, Nano & Satellites",
-            desc: "Unit revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellites.",
-            file: "Unit5-physics-revision-key.pdf"
-        }
-    ];
-
-    const unitNotesCards = [
-        {
+            num: 1,
             badge: "Unit 1 Notes",
+            revBadge: "Unit 1 Revision Qs",
             sub: "Newtonian Mechanics",
-            title: "Oscillations & Simple Harmonic Motion (Unit Notes)",
-            desc: "Unit study notes covering Chapter 1 and Chapter 2.",
-            file: "unit1-notes.pdf",
-            revFile: "Unit1-physics-revision-key.pdf"
+            title: "Oscillations & Simple Harmonic Motion",
+            desc: "Detailed unit notes covering periodic motion, SHM velocity/acceleration, energy conservation, simple pendulum, and resonance.",
+            revDesc: "Unit 1 revision questions and answer key covering SHM kinematics, restoring force, pendulum periods, and resonance.",
+            notesFile: "unit1-notes.pdf",
+            revFile: "Unit1-physics-revision-key.pdf",
+            unitQ: "At what displacement from the equilibrium position is kinetic energy equal to potential energy in SHM of amplitude A?",
+            unitA: "At x = ±A/√2.",
+            revQ: "A simple pendulum has a time period of 2.0 s where g = 9.8 m/s². Find its approximate length.",
+            revA: "L = gT²/(4π²) = 9.8 × 4 / (4π²) ≈ 0.993 m."
         },
         {
+            num: 2,
             badge: "Unit 2 Notes",
+            revBadge: "Unit 2 Revision Qs",
             sub: "Thermal & Fluids",
-            title: "Fluid Mechanics & Kinetic Theory of Gases (Unit Notes)",
-            desc: "Unit study notes covering Chapter 3, Chapter 4, and Chapter 5.",
-            file: "unit2-notes.pdf",
-            revFile: "Unit2-physics-revision-key.pdf"
+            title: "Fluid Mechanics & Kinetic Theory of Gases",
+            desc: "Unit notes covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
+            revDesc: "Unit 2 revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
+            notesFile: "unit2-notes.pdf",
+            revFile: "Unit2-physics-revision-key.pdf",
+            unitQ: "State Bernoulli's equation for steady, incompressible, non-viscous fluid flow.",
+            unitA: "P + ½ρv² + ρgh = constant along a streamline.",
+            revQ: "How does rms molecular speed change if absolute Kelvin temperature is multiplied by 4?",
+            revA: "Since v_rms ∝ √T, the rms speed doubles (2×)."
         },
         {
+            num: 3,
             badge: "Unit 3 Notes",
+            revBadge: "Unit 3 Revision Qs",
             sub: "Electricity & Magnetism",
-            title: "Electrostatics, Capacitors & AC Circuits (Unit Notes)",
-            desc: "Unit study notes covering Chapter 6, Chapter 7, and Chapter 8.",
-            file: "unit3-notes.pdf",
-            revFile: "Unit3-physics-revision-key.pdf"
+            title: "Electrostatics, Capacitors & AC Circuits",
+            desc: "Comprehensive unit notes on Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
+            revDesc: "Unit 3 revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
+            notesFile: "unit3-notes.pdf",
+            revFile: "Unit3-physics-revision-key.pdf",
+            unitQ: "What is the total electric flux through a closed Gaussian surface enclosing net charge q?",
+            unitA: "Φ_E = q / ε₀.",
+            revQ: "What is the resonant angular frequency of a series LCR circuit?",
+            revA: "ω₀ = 1 / √(LC), where X_L = X_C."
         },
         {
+            num: 4,
             badge: "Unit 4 Notes",
+            revBadge: "Unit 4 Revision Qs",
             sub: "Waves & Optics",
-            title: "Ray Optics, Wave Optics & Quantum Physics (Unit Notes)",
-            desc: "Unit study notes covering Chapter 9, Chapter 10, and Chapter 11.",
-            file: "unit4-notes.pdf",
-            revFile: "Unit4-physics-revision-key.pdf"
+            title: "Ray Optics, Wave Optics & Quantum Physics",
+            desc: "Unit notes covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and Einstein's photoelectric effect.",
+            revDesc: "Unit 4 revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
+            notesFile: "unit4-notes.pdf",
+            revFile: "Unit4-physics-revision-key.pdf",
+            unitQ: "How does Young's double-slit fringe width β = λD/d change if screen distance D is doubled?",
+            unitA: "Fringe width β also doubles.",
+            revQ: "Write Einstein's photoelectric equation for maximum photoelectron kinetic energy.",
+            revA: "K_max = hf - φ₀ (or hf = φ₀ + eV_s)."
         },
         {
+            num: 5,
             badge: "Unit 5 Notes",
+            revBadge: "Unit 5 Revision Qs",
             sub: "Nuclear & Space",
-            title: "Particle Physics, Nuclear Energy & Satellites (Unit Notes)",
-            desc: "Unit study notes covering Chapter 12 and Chapter 13.",
-            file: "unit5-notes.pdf",
-            revFile: "Unit5-physics-revision-key.pdf"
+            title: "Particle Physics, Nuclear Energy & Satellites",
+            desc: "Unit notes on the standard model, nanotechnology, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
+            revDesc: "Unit 5 revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
+            notesFile: "unit5-notes.pdf",
+            revFile: "Unit5-physics-revision-key.pdf",
+            unitQ: "What is the main difference between nuclear fission and nuclear fusion?",
+            unitA: "Fission splits a heavy nucleus into lighter nuclei; fusion combines light nuclei into a heavier nucleus.",
+            revQ: "How is escape speed v_e near Earth's surface related to orbital speed v_o just above the atmosphere?",
+            revA: "v_e = √2 · v_o ≈ 1.414 v_o."
         }
     ];
-
-    const thirteenChapters = [
-        {
-            num: 1, label: "Chapter 1", unitLabel: "Unit 1",
-            title: "Chapter 1: Periodic & Oscillatory Motion",
-            file: "chapter1-notes.pdf", revFile: "Unit1-physics-revision-key.pdf",
-            topics: [
-                "Periodic motion vs. oscillatory motion",
-                "Restoring force (F = -kx) & SHM differential equation",
-                "Displacement, velocity, acceleration & phase"
-            ],
-            chapterQs: [
-                { q: "State the defining condition for a particle to execute simple harmonic motion.", a: "Restoring acceleration is directly proportional to displacement and directed toward equilibrium (a = -ω²x)." },
-                { q: "Distinguish between periodic motion and oscillatory motion.", a: "All oscillatory motions are periodic, but not all periodic motions oscillate back and forth (e.g., uniform circular motion)." },
-                { q: "What is the phase difference between displacement x and acceleration a in SHM?", a: "They are 180° (π rad) out of phase because a = -ω²x." },
-                { q: "At which position in SHM is the speed of the oscillating particle maximum?", a: "At the mean (equilibrium) position (x = 0), where v_max = ωA." },
-                { q: "At which position is the magnitude of acceleration maximum in SHM?", a: "At the extreme positions (x = ±A), where a_max = ω²A." },
-                { q: "What is the SI unit of angular frequency ω?", a: "Radians per second (rad/s)." }
-            ],
-            practiceQs: [
-                { q: "A particle executes SHM with period T = 2.0 s. Find its angular frequency ω and maximum acceleration if amplitude is 0.05 m.", a: "ω = 2π/T = π rad/s; a_max = ω²A = π²(0.05) ≈ 0.493 m/s²." },
-                { q: "Find the maximum speed of an SHM oscillator of amplitude A = 0.08 m and angular frequency ω = 5.0 rad/s.", a: "v_max = ωA = 5.0 × 0.08 = 0.40 m/s." },
-                { q: "A spring-mass system has spring constant k = 200 N/m and mass m = 0.50 kg. Find its natural angular frequency ω.", a: "ω = √(k/m) = √(200/0.50) = √400 = 20 rad/s." },
-                { q: "Using the spring-mass system from above (ω = 20 rad/s), calculate its time period T.", a: "T = 2π/ω = 2π/20 ≈ 0.314 s." },
-                { q: "Write the displacement equation x(t) for SHM starting from mean position (x = 0) at t = 0 moving in +x direction with A = 0.10 m and ω = 4 rad/s.", a: "x(t) = 0.10 sin(4t) m." },
-                { q: "What is the velocity v of an SHM particle at displacement x = 0.6A if v_max = 2.0 m/s?", a: "v = v_max√(1 - (x/A)²) = 2.0√(1 - 0.36) = 2.0 × 0.8 = 1.6 m/s." }
-            ]
-        },
-        {
-            num: 2, label: "Chapter 2", unitLabel: "Unit 1",
-            title: "Chapter 2: Energy, Pendulum & Resonance",
-            file: "chapter2-notes.pdf", revFile: "Unit1-physics-revision-key.pdf",
-            topics: [
-                "Kinetic & potential energy exchange in SHM",
-                "Simple pendulum period (T = 2π√(L/g))",
-                "Damped oscillations, forced oscillations & resonance"
-            ],
-            chapterQs: [
-                { q: "At what displacement from mean position is kinetic energy equal to potential energy in SHM?", a: "At x = ±A/√2." },
-                { q: "How does the total mechanical energy of an undamped SHM oscillator depend on amplitude A?", a: "Total energy E_total = ½kA² is proportional to the square of amplitude (A²)." },
-                { q: "Does the time period of an ideal simple pendulum depend on the mass of the bob?", a: "No, T = 2π√(L/g) is independent of bob mass." },
-                { q: "What causes free oscillations to gradually die out in real systems?", a: "Damping forces such as air resistance and internal friction dissipating mechanical energy." },
-                { q: "What is resonance in forced oscillations?", a: "When the driving frequency matches the natural frequency of the system, resulting in maximum oscillation amplitude." },
-                { q: "How does frequency of KE variation compare with displacement frequency f in SHM?", a: "Kinetic energy oscillates at twice the frequency (2f) of displacement." }
-            ],
-            practiceQs: [
-                { q: "Calculate the length of a simple pendulum that has a time period of 2.0 s where g = 9.8 m/s².", a: "L = gT²/(4π²) = 9.8 × 4 / (4π²) ≈ 0.993 m." },
-                { q: "If the length of a simple pendulum is quadrupled (4L), by what factor does its time period change?", a: "Since T ∝ √L, time period doubles (2T)." },
-                { q: "A 0.25 kg mass on a spring (k = 100 N/m) oscillates with amplitude 0.10 m. Find total mechanical energy.", a: "E = ½kA² = 0.5 × 100 × (0.10)² = 0.50 J." },
-                { q: "For the same oscillator (E = 0.50 J), find its kinetic energy at equilibrium (x = 0).", a: "At x = 0, PE = 0, so KE_max = E_total = 0.50 J." },
-                { q: "A pendulum has period 1.5 s on Earth (g = 9.8 m/s²). What is its period on a planet where g_p = 2.45 m/s²?", a: "T_p = T_E√(g_E/g_p) = 1.5 × √(9.8/2.45) = 1.5 × 2 = 3.0 s." },
-                { q: "If amplitude of SHM is tripled (3A), by what factor does total energy increase?", a: "E' = ½k(3A)² = 9(½kA²) = 9 times larger." }
-            ]
-        },
-        {
-            num: 3, label: "Chapter 3", unitLabel: "Unit 2",
-            title: "Chapter 3: Surface Tension & Capillarity",
-            file: "chapter3-notes.pdf", revFile: "Unit2-physics-revision-key.pdf",
-            topics: [
-                "Cohesive & adhesive forces and surface tension",
-                "Angle of contact & wetting vs. non-wetting liquids",
-                "Excess pressure in drops/bubbles & capillary rise"
-            ],
-            chapterQs: [
-                { q: "What determines whether a liquid rises or falls inside a narrow capillary tube?", a: "The angle of contact θ: acute (< 90°) gives capillary rise; obtuse (> 90°) gives depression." },
-                { q: "Define surface tension and state its SI unit.", a: "Surface tension is force per unit length tangent to a liquid surface (SI unit: N/m)." },
-                { q: "Why are small liquid drops approximately spherical in shape?", a: "Surface tension minimizes surface area for a given volume, and a sphere has the smallest surface area per unit volume." },
-                { q: "Why does a soap bubble have twice the excess pressure of a liquid drop of the same radius?", a: "A soap bubble has two liquid-air interfaces (inner and outer), whereas a drop has one." },
-                { q: "How does increasing temperature generally affect surface tension of a liquid?", a: "Surface tension decreases as temperature rises and vanishes at the critical temperature." },
-                { q: "What is the capillary rise formula for a wetting liquid of density ρ and surface tension T in tube radius r?", a: "h = 2T cosθ / (ρgr)." }
-            ],
-            practiceQs: [
-                { q: "Compare the excess pressure inside a soap bubble of radius R with that inside a liquid drop of the same radius R.", a: "Soap bubble ΔP = 4T/R; liquid drop ΔP = 2T/R, so soap bubble excess pressure is 2× greater." },
-                { q: "Calculate excess pressure inside a liquid drop of radius r = 1.0 × 10⁻³ m if surface tension T = 0.072 N/m.", a: "ΔP = 2T/r = 2 × 0.072 / 10⁻³ = 144 Pa." },
-                { q: "Calculate excess pressure inside a soap bubble of radius r = 2.0 × 10⁻² m if T = 0.025 N/m.", a: "ΔP = 4T/r = 4 × 0.025 / 0.02 = 5.0 Pa." },
-                { q: "If capillary tube radius r is halved, how does capillary rise height h change (for constant T, θ, ρ, g)?", a: "Since h ∝ 1/r, halving radius doubles the capillary rise height (2h)." },
-                { q: "Find work done in blowing a soap bubble of radius r = 0.05 m with surface tension T = 0.030 N/m.", a: "W = T × ΔA = 0.030 × (2 × 4π(0.05)²) = 0.030 × 0.02π ≈ 1.88 × 10⁻³ J." },
-                { q: "Water rises to height h = 0.030 m in a tube of radius r. What height would it reach in a tube of radius 1.5r?", a: "h' = h / 1.5 = 0.030 / 1.5 = 0.020 m (2.0 cm)." }
-            ]
-        },
-        {
-            num: 4, label: "Chapter 4", unitLabel: "Unit 2",
-            title: "Chapter 4: Viscosity & Fluid Dynamics",
-            file: "chapter4-notes.pdf", revFile: "Unit2-physics-revision-key.pdf",
-            topics: [
-                "Viscosity, velocity gradient & Stokes' law",
-                "Terminal velocity in a viscous medium",
-                "Equation of continuity (A₁v₁ = A₂v₂) & Bernoulli's principle"
-            ],
-            chapterQs: [
-                { q: "State Bernoulli's equation for steady, incompressible, non-viscous flow.", a: "P + ½ρv² + ρgh = constant along a streamline." },
-                { q: "What is terminal velocity of a sphere falling through a viscous fluid?", a: "The constant maximum speed reached when downward gravity balances upward buoyant and viscous drag forces." },
-                { q: "What physical conservation law is expressed by the equation of continuity A₁v₁ = A₂v₂?", a: "Conservation of mass for steady incompressible fluid flow." },
-                { q: "What physical conservation law underlies Bernoulli's equation?", a: "Conservation of mechanical energy (work-energy principle) applied to fluid elements." },
-                { q: "How does viscosity of liquids vs. gases change with rising temperature?", a: "Liquid viscosity decreases with temperature, while gas viscosity increases with temperature." },
-                { q: "Why does a roof sometimes lift during strong horizontal wind gusts?", a: "Higher air speed above the roof lowers static pressure there relative to calmer indoor air below." }
-            ],
-            practiceQs: [
-                { q: "Water flows horizontally through a pipe that narrows from area 4.0 × 10⁻⁴ m² to 1.0 × 10⁻⁴ m². If initial speed is 1.5 m/s, find speed in the narrow section.", a: "A₁v₁ = A₂v₂  ⇒  v₂ = (4.0 × 10⁻⁴ × 1.5) / (1.0 × 10⁻⁴) = 6.0 m/s." },
-                { q: "Using the pipe above, find the volume flow rate Q in m³/s.", a: "Q = A₁v₁ = 4.0 × 10⁻⁴ × 1.5 = 6.0 × 10⁻⁴ m³/s." },
-                { q: "By what factor does terminal velocity v_t change if sphere radius r is doubled (same fluid and densities)?", a: "Since v_t ∝ r² in Stokes' law, doubling r makes terminal velocity 4 times larger (4v_t)." },
-                { q: "In horizontal flow (h₁ = h₂), if flow speed increases from 2.0 m/s to 4.0 m/s in water (ρ = 1000 kg/m³), find pressure drop ΔP.", a: "ΔP = ½ρ(v₂² - v₁²) = 0.5 × 1000 × (16 - 4) = 6000 Pa (6.0 kPa)." },
-                { q: "A small steel ball reaches terminal velocity 0.12 m/s in oil. If another ball of same material has half the radius, what is its terminal speed?", a: "v_t' = 0.12 × (1/2)² = 0.030 m/s." },
-                { q: "If pipe diameter is halved (radius r → r/2), by what factor does cross-sectional area A = πr² change?", a: "Area decreases to one-fourth (A/4), so flow speed quadruples (4v)." }
-            ]
-        },
-        {
-            num: 5, label: "Chapter 5", unitLabel: "Unit 2",
-            title: "Chapter 5: Kinetic Theory of Gases",
-            file: "chapter5-notes.pdf", revFile: "Unit2-physics-revision-key.pdf",
-            topics: [
-                "Postulates of kinetic theory of ideal gases",
-                "Gas pressure & average translational kinetic energy",
-                "Degrees of freedom & rms molecular speed"
-            ],
-            chapterQs: [
-                { q: "How does rms speed change when absolute Kelvin temperature is multiplied by 4?", a: "Since v_rms ∝ √T, it doubles (2×)." },
-                { q: "What does absolute zero (0 K) represent in kinetic theory?", a: "The temperature limit where classical translational kinetic energy of gas molecules approaches zero." },
-                { q: "What is a degree of freedom of a gas molecule?", a: "An independent way in which a molecule can store energy (translational, rotational, or vibrational)." },
-                { q: "How is gas pressure related to average translational kinetic energy per unit volume?", a: "P = (2/3)(Total translational KE / V) = (1/3)ρv_rms²." },
-                { q: "State one key assumption of the ideal gas kinetic model regarding intermolecular forces.", a: "Intermolecular forces are negligible except during brief instantaneous collisions." },
-                { q: "Compare rms speed v_rms and most probable speed v_mp for a given gas at temperature T.", a: "v_rms = √(3RT/M) is greater than v_mp = √(2RT/M) (v_rms ≈ 1.225 v_mp)." }
-            ],
-            practiceQs: [
-                { q: "How does average translational kinetic energy of an ideal gas molecule depend on molar mass at fixed temperature T?", a: "Average translational KE = (3/2)k_BT depends only on temperature T, not molecular mass." },
-                { q: "At 300 K, if gas temperature is raised to 1200 K, by what factor does rms speed increase?", a: "√(1200/300) = √4 = 2 times." },
-                { q: "Find the average translational kinetic energy of one molecule at T = 300 K (k_B = 1.38 × 10⁻²³ J/K).", a: "KE_avg = (3/2) × 1.38 × 10⁻²³ × 300 ≈ 6.21 × 10⁻²¹ J." },
-                { q: "For a monatomic ideal gas with 3 translational degrees of freedom, what is its total internal energy for n moles at temperature T?", a: "U = (3/2)nRT." },
-                { q: "If volume of a fixed mass of ideal gas is doubled at constant temperature, how does pressure change?", a: "By Boyle's law (PV = constant), pressure is halved (P/2)." },
-                { q: "If rms speed of gas molecules is 500 m/s and gas density is 1.2 kg/m³, estimate gas pressure.", a: "P = (1/3)ρv_rms² = (1/3) × 1.2 × (500)² = 0.4 × 250,000 = 1.0 × 10⁵ Pa." }
-            ]
-        },
-        {
-            num: 6, label: "Chapter 6", unitLabel: "Unit 3",
-            title: "Chapter 6: Electrostatics & Gauss's Law",
-            file: "chapter6-notes.pdf", revFile: "Unit3-physics-revision-key.pdf",
-            topics: [
-                "Coulomb's law, superposition & electric field",
-                "Electric flux & Gauss's law applications",
-                "Electric potential & equipotential surfaces"
-            ],
-            chapterQs: [
-                { q: "What is the total electric flux through a closed surface enclosing charge q?", a: "Φ_E = q / ε₀." },
-                { q: "Can two electric field lines cross each other in a region with a unique electric field?", a: "No, because the electric field vector would have two different directions at the intersection point." },
-                { q: "How much work is done moving a test charge along an equipotential surface?", a: "Zero work (W = qΔV = 0), because electric field is perpendicular to the equipotential surface." },
-                { q: "What is the electric field inside a hollow charged spherical conductor in electrostatic equilibrium?", a: "Zero (E = 0) inside the cavity." },
-                { q: "How does Coulomb force between two point charges change if distance r is doubled?", a: "By inverse-square law (F ∝ 1/r²), force becomes one-fourth (F/4)." },
-                { q: "What is the SI unit of electric potential V?", a: "Volt (V), which equals joule per coulomb (J/C)." }
-            ],
-            practiceQs: [
-                { q: "Two point charges +4 μC and -4 μC are separated by 0.20 m in vacuum. Find the electric field at the midpoint between them.", a: "Both fields point toward -4 μC: E = 2 × [9×10⁹ × 4×10⁻⁶ / (0.10)²] = 7.2 × 10⁶ N/C." },
-                { q: "Find the magnitude of electric force between two +2.0 μC charges separated by 0.30 m in vacuum (k = 9 × 10⁹ N·m²/C²).", a: "F = kq₁q₂/r² = 9×10⁹ × (2×10⁻⁶)² / (0.30)² = 36 / 0.09 = 0.40 N." },
-                { q: "A charge of 5.0 μC is inside a closed cube. What is the net electric flux through the cube (ε₀ = 8.85 × 10⁻¹² C²/(N·m²))?", a: "Φ = q/ε₀ = 5.0 × 10⁻⁶ / 8.85 × 10⁻¹² ≈ 5.65 × 10⁵ N·m²/C." },
-                { q: "How much work is required to move a +3.0 μC charge across a potential difference of 12 V?", a: "W = qΔV = 3.0 × 10⁻⁶ × 12 = 3.6 × 10⁻⁵ J." },
-                { q: "Find the electric potential at distance r = 0.50 m from a point charge +5.0 nC in vacuum.", a: "V = kq/r = 9×10⁹ × 5.0×10⁻⁹ / 0.50 = 90 V." },
-                { q: "If a test charge experiences a force of 0.060 N at a point where E = 3.0 × 10⁴ N/C, what is the test charge magnitude?", a: "q = F/E = 0.060 / (3.0 × 10⁴) = 2.0 × 10⁻⁶ C (2.0 μC)." }
-            ]
-        },
-        {
-            num: 7, label: "Chapter 7", unitLabel: "Unit 3",
-            title: "Chapter 7: Capacitors & Current Electricity",
-            file: "chapter7-notes.pdf", revFile: "Unit3-physics-revision-key.pdf",
-            topics: [
-                "Capacitance, dielectrics & series/parallel capacitors",
-                "Drift velocity, current density, Ohm's law & resistivity",
-                "Kirchhoff's junction & loop laws"
-            ],
-            chapterQs: [
-                { q: "Which conservation laws underlie Kirchhoff's junction rule and loop rule?", a: "Charge conservation (junction rule) and energy/potential conservation (loop rule)." },
-                { q: "How does inserting a dielectric of dielectric constant κ > 1 between capacitor plates affect capacitance?", a: "Capacitance increases by a factor of κ (C = κε₀A/d)." },
-                { q: "How does electrical resistivity of a typical metallic conductor change when temperature increases?", a: "Resistivity increases due to more frequent electron-lattice scattering." },
-                { q: "What is drift velocity of charge carriers in a conductor?", a: "The small average velocity of carriers acquired in the direction opposite to an applied electric field." },
-                { q: "How does equivalent resistance compare when identical resistors are placed in parallel vs. series?", a: "Parallel combination gives a smaller equivalent resistance than the smallest individual resistor; series gives a larger sum." },
-                { q: "What is the SI unit of electrical capacitance?", a: "Farad (F), equal to coulomb per volt (C/V)." }
-            ],
-            practiceQs: [
-                { q: "Three identical 6 μF capacitors are connected in series. Find the equivalent capacitance.", a: "For n identical capacitors in series: C_eq = C/n = 6 μF / 3 = 2 μF." },
-                { q: "Find the equivalent capacitance when those same three 6 μF capacitors are connected in parallel.", a: "C_eq = 3 × 6 μF = 18 μF." },
-                { q: "A 10 μF capacitor is charged to 20 V. How much energy is stored in the capacitor?", a: "U = ½CV² = 0.5 × 10×10⁻⁶ × (20)² = 2.0 × 10⁻³ J (2.0 mJ)." },
-                { q: "A 12 V battery drives a 2.0 A current through a resistor. Find its resistance R and power dissipated P.", a: "R = V/I = 12/2.0 = 6.0 Ω; P = VI = 12 × 2.0 = 24 W." },
-                { q: "If wire length L is doubled while keeping cross-sectional area A and material constant, how does resistance R change?", a: "Since R = ρL/A, resistance doubles (2R)." },
-                { q: "Two resistors of 4 Ω and 12 Ω are connected in parallel. Find their equivalent resistance.", a: "R_eq = (4 × 12)/(4 + 12) = 48/16 = 3.0 Ω." }
-            ]
-        },
-        {
-            num: 8, label: "Chapter 8", unitLabel: "Unit 3",
-            title: "Chapter 8: Electromagnetic Induction & AC",
-            file: "chapter8-notes.pdf", revFile: "Unit3-physics-revision-key.pdf",
-            topics: [
-                "Faraday's laws, Lenz's law & induced EMF",
-                "Self-inductance, mutual inductance & transformers",
-                "Reactance, impedance & series LCR resonance"
-            ],
-            chapterQs: [
-                { q: "What is the resonant angular frequency of a series LCR circuit?", a: "ω₀ = 1 / √(LC), where X_L = X_C." },
-                { q: "What does Lenz's law state about the direction of induced current?", a: "Induced current opposes the change in magnetic flux that produces it." },
-                { q: "How do inductive reactance X_L = ωL and capacitive reactance X_C = 1/(ωC) respond to higher AC frequency?", a: "X_L increases with frequency ω, while X_C decreases with frequency ω." },
-                { q: "Can an ideal step-up or step-down transformer operate on steady direct current (DC)?", a: "No, because steady DC produces no changing magnetic flux to induce EMF in the secondary coil." },
-                { q: "What is the phase angle between current and voltage across a pure inductor in an AC circuit?", a: "Current lags voltage by 90° (π/2 rad)." },
-                { q: "What is the SI unit of inductance?", a: "Henry (H)." }
-            ],
-            practiceQs: [
-                { q: "Magnetic flux through a 50-turn coil changes from 0.08 Wb to 0.02 Wb in 0.20 s. Find the magnitude of induced EMF.", a: "|ε| = N|ΔΦ|/Δt = 50 × 0.06 / 0.20 = 15 V." },
-                { q: "An AC voltage has peak value V₀ = 311 V. Find its RMS value V_rms.", a: "V_rms = V₀/√2 ≈ 311 / 1.414 ≈ 220 V." },
-                { q: "Find inductive reactance X_L of a 0.20 H inductor at frequency f = 50 Hz.", a: "X_L = 2πfL = 2π × 50 × 0.20 = 20π Ω ≈ 62.8 Ω." },
-                { q: "Find capacitive reactance X_C of a 100 μF capacitor at frequency f = 50 Hz.", a: "X_C = 1/(2πfC) = 1 / (2π × 50 × 10⁻⁴) = 100/π Ω ≈ 31.8 Ω." },
-                { q: "An ideal transformer has 100 primary turns and 400 secondary turns. If V_p = 120 V, find V_s.", a: "V_s/V_p = N_s/N_p  ⇒  V_s = 120 × (400/100) = 480 V (step-up)." },
-                { q: "In a series circuit with R = 6 Ω and X_L = 8 Ω, find total impedance Z.", a: "Z = √(R² + X_L²) = √(36 + 64) = √100 = 10 Ω." }
-            ]
-        },
-        {
-            num: 9, label: "Chapter 9", unitLabel: "Unit 4",
-            title: "Chapter 9: Ray Optics & Optical Instruments",
-            file: "chapter9-notes.pdf", revFile: "Unit4-physics-revision-key.pdf",
-            topics: [
-                "Spherical mirrors & refraction at curved surfaces",
-                "Lens formula & lens maker's formula",
-                "Prism refraction, dispersion, microscopes & telescopes"
-            ],
-            chapterQs: [
-                { q: "Write the lens maker's formula for a thin lens in air.", a: "1/f = (n - 1)(1/R₁ - 1/R₂)." },
-                { q: "What is total internal reflection and name one condition for it to occur?", a: "Complete reflection of light back into a denser medium when angle of incidence exceeds critical angle θ_c (light must travel from optically denser to rarer medium)." },
-                { q: "Why does white light disperse into colors when passing through a triangular prism?", a: "Refractive index of glass depends slightly on wavelength (shorter wavelengths like violet refract more than red)." },
-                { q: "What is the SI unit of optical power P of a lens?", a: "Dioptre (D), where P = 1/f (with focal length f in meters)." },
-                { q: "State the thin lens formula relating object distance u, image distance v, and focal length f.", a: "1/f = 1/v - 1/u (using standard Cartesian sign convention)." },
-                { q: "How does a compound microscope differ in focal lengths from an astronomical telescope?", a: "A compound microscope uses short focal length objective and eyepiece close together; a telescope uses a long focal length objective and shorter eyepiece." }
-            ],
-            practiceQs: [
-                { q: "An object is placed 30 cm in front of a convex lens of focal length +20 cm. Find the image distance v.", a: "1/v - 1/(-30) = 1/20  ⇒  1/v = 1/20 - 1/30 = 1/60  ⇒  v = +60 cm." },
-                { q: "For the lens and image above (u = -30 cm, v = +60 cm), find linear magnification m.", a: "m = v/u = +60 / (-30) = -2.0 (inverted, twice as tall)." },
-                { q: "Find the optical power in dioptres of a converging lens with focal length f = +0.25 m.", a: "P = 1/f = 1 / 0.25 = +4.0 D." },
-                { q: "If a medium has refractive index n = 1.5, find the critical angle θ_c for light going from medium to air.", a: "sin θ_c = 1/n = 1/1.5 = 2/3  ⇒  θ_c = arcsin(0.667) ≈ 41.8°." },
-                { q: "Two thin lenses of powers +3.0 D and -1.0 D are placed in contact. Find equivalent power P_eq.", a: "P_eq = P₁ + P₂ = +3.0 - 1.0 = +2.0 D." },
-                { q: "Light travels in glass (n = 1.5) at speed c/n. Find the speed of light in this glass (c = 3.0 × 10⁸ m/s).", a: "v = c/n = 3.0 × 10⁸ / 1.5 = 2.0 × 10⁸ m/s." }
-            ]
-        },
-        {
-            num: 10, label: "Chapter 10", unitLabel: "Unit 4",
-            title: "Chapter 10: Wave Optics (Interference & Diffraction)",
-            file: "chapter10-notes.pdf", revFile: "Unit4-physics-revision-key.pdf",
-            topics: [
-                "Huygens' wavelets & principle",
-                "Young's double-slit experiment & fringe width (β = λD/d)",
-                "Single-slit diffraction & polarization"
-            ],
-            chapterQs: [
-                { q: "How does fringe width β change if screen distance D is doubled?", a: "Fringe width β = λD/d also doubles." },
-                { q: "What is Huygens' principle regarding points on a wavefront?", a: "Every point on a primary wavefront acts as a source of secondary spherical wavelets; their forward envelope forms the new wavefront." },
-                { q: "What condition on path difference Δx gives constructive interference for two coherent in-phase sources?", a: "Δx = mλ, where m = 0, ±1, ±2, ..." },
-                { q: "What condition on path difference Δx gives destructive interference for two coherent in-phase sources?", a: "Δx = (m + ½)λ, where m = 0, ±1, ±2, ..." },
-                { q: "Why does polarization prove that light waves have a transverse component?", a: "Longitudinal waves cannot be polarized around their direction of propagation." },
-                { q: "What happens to fringe spacing in YDSE if the apparatus is submerged in water (n > 1)?", a: "Wavelength in water decreases to λ/n, so fringe spacing decreases to β/n." }
-            ],
-            practiceQs: [
-                { q: "In Young's double-slit experiment with λ = 600 nm, slit spacing d = 0.30 mm, and D = 1.5 m, find fringe width β.", a: "β = λD/d = (6.0 × 10⁻⁷ × 1.5) / (3.0 × 10⁻⁴) = 3.0 × 10⁻³ m = 3.0 mm." },
-                { q: "Using β = 3.0 mm above, find the distance of the 3rd bright fringe from the central maximum.", a: "y₃ = 3β = 3 × 3.0 mm = 9.0 mm." },
-                { q: "If slit separation d is doubled while λ and D stay constant, how does fringe width β change?", a: "Since β ∝ 1/d, fringe width is halved (β/2)." },
-                { q: "Find path difference corresponding to phase difference Δφ = π rad (Δφ = (2π/λ)Δx).", a: "Δx = (λ / 2π) × π = λ/2." },
-                { q: "In a single-slit diffraction pattern of slit width a, what is the angular position θ₁ of the first dark fringe?", a: "a sin θ₁ = λ  ⇒  sin θ₁ = λ/a." },
-                { q: "If light of wavelength 500 nm in air enters water of refractive index n = 4/3, find its wavelength in water.", a: "λ_water = λ_air / n = 500 / (4/3) = 375 nm." }
-            ]
-        },
-        {
-            num: 11, label: "Chapter 11", unitLabel: "Unit 4",
-            title: "Chapter 11: Photoelectric Effect & Matter Waves",
-            file: "chapter11-notes.pdf", revFile: "Unit4-physics-revision-key.pdf",
-            topics: [
-                "Threshold frequency, work function & stopping potential",
-                "Einstein's photoelectric equation",
-                "de Broglie wavelength (λ = h/p)"
-            ],
-            chapterQs: [
-                { q: "Write Einstein's photoelectric equation.", a: "K_max = hf - φ₀ (or hf = φ₀ + eV_s)." },
-                { q: "What is the work function φ₀ of a photosensitive metal?", a: "The minimum energy required to release an electron from the surface of the metal without kinetic energy." },
-                { q: "What is threshold frequency f₀?", a: "The minimum incident light frequency below which no photoelectrons are emitted regardless of intensity." },
-                { q: "How does increasing incident light intensity (at fixed frequency above f₀) affect photocurrent and K_max?", a: "Photocurrent increases (more photons per second), while maximum kinetic energy K_max stays unchanged." },
-                { q: "What is stopping potential V_s?", a: "The minimum reverse voltage needed to stop the fastest photoelectrons (eV_s = K_max)." },
-                { q: "Who proposed that moving matter particles exhibit wave properties with wavelength λ = h/p?", a: "Louis de Broglie." }
-            ],
-            practiceQs: [
-                { q: "Write the de Broglie wavelength expression for a particle of momentum p.", a: "λ = h / p (where h is Planck's constant)." },
-                { q: "If a metal has work function φ₀ = 2.0 eV and stopping potential is V_s = 1.5 V, find maximum kinetic energy K_max in eV.", a: "K_max = eV_s = 1.5 eV." },
-                { q: "For the metal above (φ₀ = 2.0 eV, K_max = 1.5 eV), find the energy hf of each incident photon in eV.", a: "hf = φ₀ + K_max = 2.0 + 1.5 = 3.5 eV." },
-                { q: "If momentum p of a particle is doubled (2p), by what factor does its de Broglie wavelength λ change?", a: "Since λ = h/p, wavelength becomes half (λ/2)." },
-                { q: "Calculate photon energy E = hf for frequency f = 5.0 × 10¹⁴ Hz (h = 6.63 × 10⁻³⁴ J·s).", a: "E = 6.63 × 10⁻³⁴ × 5.0 × 10¹⁴ = 3.315 × 10⁻¹⁹ J." },
-                { q: "Convert photon energy 3.2 × 10⁻¹⁹ J into electron-volts (1 eV = 1.6 × 10⁻¹⁹ J).", a: "E(eV) = 3.2 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ = 2.0 eV." }
-            ]
-        },
-        {
-            num: 12, label: "Chapter 12", unitLabel: "Unit 5",
-            title: "Chapter 12: Particle, Nano & Nuclear Physics",
-            file: "chapter12-notes.pdf", revFile: "Unit5-physics-revision-key.pdf",
-            topics: [
-                "Elementary particles & nanotechnology concepts",
-                "Mass defect (Δm) & binding energy per nucleon",
-                "Nuclear fission & nuclear fusion"
-            ],
-            chapterQs: [
-                { q: "What is the main difference between nuclear fission and nuclear fusion?", a: "Fission splits a heavy nucleus into lighter nuclei; fusion joins light nuclei into a heavier nucleus." },
-                { q: "Define mass defect Δm of a nucleus.", a: "The difference between the sum of masses of individual constituent nucleons and the actual mass of the bound nucleus." },
-                { q: "What does binding energy per nucleon indicate about nuclear stability?", a: "Higher binding energy per nucleon generally means greater energy required to separate nucleons and higher nuclear stability." },
-                { q: "What are isotopes of an element?", a: "Nuclei with the same proton number Z (atomic number) but different neutron numbers N (different mass numbers A)." },
-                { q: "Why is nanotechnology significant in modern materials science?", a: "At nanoscale dimensions (~1–100 nm), high surface-to-volume ratio and quantum effects alter electrical, optical, and mechanical properties." },
-                { q: "What is the role of a moderator in a nuclear fission reactor?", a: "To slow down fast neutrons to thermal energies so they are more likely to induce fission in U-235." }
-            ],
-            practiceQs: [
-                { q: "A nuclear reaction releases 180 MeV of energy. Express this energy in joules (1 eV = 1.6 × 10⁻¹⁹ J).", a: "E = 180 × 10⁶ × 1.6 × 10⁻¹⁹ J = 2.88 × 10⁻¹¹ J." },
-                { q: "If a nucleus has mass defect Δm = 0.020 u, find its binding energy using 1 u ≈ 931.5 MeV.", a: "BE = 0.020 × 931.5 MeV = 18.63 MeV." },
-                { q: "A nucleus with mass number A = 6 has total binding energy 48 MeV. Find binding energy per nucleon.", a: "BE / A = 48 MeV / 6 = 8.0 MeV/nucleon." },
-                { q: "Carbon-12 (¹²₆C) has 6 protons. How many neutrons does a neutral ¹²₆C atom have?", a: "Neutrons N = A - Z = 12 - 6 = 6 neutrons." },
-                { q: "How many nanometers (nm) is 50 Å (angstroms), given 1 Å = 10⁻¹⁰ m and 1 nm = 10⁻⁹ m?", a: "50 × 10⁻¹⁰ m = 5.0 × 10⁻⁹ m = 5.0 nm." },
-                { q: "If 10 fission events each release 200 MeV, find total energy released in MeV.", a: "E_total = 10 × 200 MeV = 2000 MeV (2.0 GeV)." }
-            ]
-        },
-        {
-            num: 13, label: "Chapter 13", unitLabel: "Unit 5",
-            title: "Chapter 13: Gravitation & Satellite Motion",
-            file: "chapter13-notes.pdf", revFile: "Unit5-physics-revision-key.pdf",
-            topics: [
-                "Newton's law of gravitation & gravitational field/potential",
-                "Orbital velocity & time period of satellites",
-                "Escape speed & geostationary/polar orbits"
-            ],
-            chapterQs: [
-                { q: "Write the formula for orbital speed of a satellite at radius r around mass M.", a: "v_o = √(GM / r)." },
-                { q: "How does gravitational force between two masses change if the distance between them is tripled (3r)?", a: "By Newton's law of gravitation (F ∝ 1/r²), force becomes one-ninth (F/9)." },
-                { q: "What is escape speed from a planet's surface?", a: "The minimum speed needed for an object (neglecting air drag) to escape the planet's gravitational pull without returning." },
-                { q: "Why do astronauts inside an orbiting spacecraft experience apparent weightlessness?", a: "Both the spacecraft and astronauts are in continuous free fall toward Earth under gravity at the same acceleration." },
-                { q: "Approximately what is the orbital period of a geostationary satellite around Earth?", a: "About 24 hours (one sidereal day) in an equatorial orbit so it stays fixed over a point on the equator." },
-                { q: "How is gravitational potential energy between two masses m₁ and m₂ separated by distance r defined (with U = 0 at infinity)?", a: "U = -G m₁ m₂ / r." }
-            ],
-            practiceQs: [
-                { q: "How is escape speed v_e near Earth's surface related to orbital speed v_o just above the atmosphere (r ≈ R_E)?", a: "v_e = √(2GM/R_E) = √2 · v_o ≈ 1.414 v_o." },
-                { q: "If orbital radius r of a satellite is quadrupled (4r), by what factor does orbital speed v_o change?", a: "Since v_o ∝ 1/√r, orbital speed becomes half (v_o / 2)." },
-                { q: "If orbital radius r is quadrupled (4r), by what factor does orbital time period T change (Kepler's third law T² ∝ r³)?", a: "T' = T(4)^(3/2) = T(8) = 8T (8 times longer)." },
-                { q: "If a planet has twice Earth's radius (2R) and same surface gravity g, what is its escape speed in terms of Earth's v_e?", a: "Since v_e = √(2gR), doubling R increases escape speed by √2 (√2 v_e)." },
-                { q: "Calculate gravitational force between two 10 kg masses separated by 2.0 m (G = 6.67 × 10⁻¹¹ N·m²/kg²).", a: "F = Gm₁m₂/r² = 6.67×10⁻¹¹ × 10 × 10 / 4.0 = 1.6675 × 10⁻⁹ N." },
-                { q: "If a satellite has orbital speed v_o = 7.5 km/s near a planet, estimate the escape speed from that same altitude.", a: "v_e ≈ √2 × 7.5 km/s ≈ 10.6 km/s." }
-            ]
-        }
-    ];
-
-    function renderQuestionList(chNum, type, showAll) {
-        const ch = thirteenChapters.find(item => item.num === chNum);
-        if (!ch) return '';
-        const list = type === 'chapter' ? ch.chapterQs : ch.practiceQs;
-        const visibleItems = showAll ? list : list.slice(0, 1);
-        const prefix = type === 'chapter' ? 'chq' : 'pq';
-        const badgeColor = type === 'chapter' ? 'text-indigo-700' : 'text-emerald-800';
-        const borderColor = type === 'chapter' ? 'border-indigo-500' : 'border-emerald-600';
-
-        return visibleItems.map((item, i) => {
-            const qId = `${prefix}-${chNum}-${i}`;
-            return `
-            <div class="space-y-1.5 ${i > 0 ? 'pt-2 border-t border-slate-200/70' : ''}">
-                <div class="flex items-start justify-between gap-2">
-                    <p class="text-xs font-medium text-slate-800"><span class="font-bold ${badgeColor} mr-1">Q${i + 1}:</span>${item.q}</p>
-                    <button type="button" id="btn-${qId}" onclick="toggleBox('ans-${qId}', 'btn-${qId}')" class="shrink-0 text-[11px] font-semibold text-slate-700 hover:text-slate-900 bg-white border border-slate-200 px-2 py-1 rounded-lg transition">
-                        ${type === 'chapter' ? 'Answer' : 'Solution'}
-                    </button>
-                </div>
-                <div id="ans-${qId}" class="hidden text-xs text-slate-700 bg-white border-l-2 ${borderColor} pl-2.5 py-1.5 rounded-r">
-                    ${item.a}
-                </div>
-            </div>`;
-        }).join('');
-    }
-
-    function toggleMoreQs(chNum, type) {
-        const containerId = `${type === 'chapter' ? 'chq' : 'pq'}-list-${chNum}`;
-        const btnId = `${type === 'chapter' ? 'chq' : 'pq'}-more-${chNum}`;
-        const container = document.getElementById(containerId);
-        const btn = document.getElementById(btnId);
-        if (!container || !btn) return;
-
-        const isExpanded = btn.dataset.expanded === 'true';
-        const nextState = !isExpanded;
-        btn.dataset.expanded = String(nextState);
-        container.innerHTML = renderQuestionList(chNum, type, nextState);
-        btn.innerText = nextState ? 'Show Less' : 'All 6 Qs';
-    }
 
     function buildAllCards() {
         const grid = document.getElementById('resourceGrid');
         let html = '';
 
-        // 1. All 13 Individual Chapter Cards (Chapter 1 to Chapter 13)
-        thirteenChapters.forEach(ch => {
-            const topicItems = ch.topics.map(t => `<li>${t}</li>`).join('');
-            html += `
-            <div class="resource-card bg-white rounded-2xl border border-indigo-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="chapters">
-                <div class="p-6 space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${ch.label}</span>
-                        <span class="text-xs text-slate-400 font-medium">${ch.unitLabel}</span>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900">${ch.title}</h3>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Topics Covered</p>
-                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-700">${topicItems}</ul>
-                    </div>
-                    <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-800">${ch.label} Questions (6)</span>
-                            <button type="button" id="chq-more-${ch.num}" data-expanded="false" onclick="toggleMoreQs(${ch.num}, 'chapter')" class="text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 underline">
-                                All 6 Qs
-                            </button>
-                        </div>
-                        <div id="chq-list-${ch.num}">${renderQuestionList(ch.num, 'chapter', false)}</div>
-                    </div>
-                </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-slate-500 truncate" title="${ch.file}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${ch.file}</span>
-                    <a href="${ch.file}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
-                        ${ch.label} PDF
-                    </a>
-                </div>
-            </div>`;
-        });
-
-        // 2. Unit Revision Question Cards (Unit1-physics-revision-key.pdf .. Unit5-physics-revision-key.pdf)
-        unitRevisionCards.forEach(rev => {
-            html += `
-            <div class="resource-card bg-white rounded-2xl border border-amber-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
-                <div class="p-6 space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${rev.badge}</span>
-                        <span class="text-xs text-slate-400 font-medium">${rev.sub}</span>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900">${rev.title}</h3>
-                    <p class="text-slate-600 text-xs leading-relaxed">${rev.desc}</p>
-                </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-slate-500 truncate" title="${rev.file}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${rev.file}</span>
-                    <a href="${rev.file}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
-                        Revision Qs
-                    </a>
-                </div>
-            </div>`;
-        });
-
-        // 3. Separate 13 Chapter Practice Question Cards (6 Practice Qs per chapter)
-        thirteenChapters.forEach(ch => {
-            html += `
-            <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
-                <div class="p-6 space-y-3">
-                    <div class="flex justify-between items-start">
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${ch.label} • Practice Qs</span>
-                        <span class="text-xs text-slate-400 font-medium">${ch.unitLabel}</span>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900">${ch.title}</h3>
-                    <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900">Practice Set (6 Qs)</span>
-                            <button type="button" id="pq-more-${ch.num}" data-expanded="false" onclick="toggleMoreQs(${ch.num}, 'practice')" class="text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 underline">
-                                All 6 Qs
-                            </button>
-                        </div>
-                        <div id="pq-list-${ch.num}">${renderQuestionList(ch.num, 'practice', false)}</div>
-                    </div>
-                </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs text-slate-500"><i class="fa-solid fa-pen-to-square mr-1 text-emerald-600"></i> ${ch.label} Practice</span>
-                    <a href="${ch.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
-                        ${ch.unitLabel} Rev Key
-                    </a>
-                </div>
-            </div>`;
-        });
-
-        // 4. 5 Unit Notes Cards
-        unitNotesCards.forEach(u => {
+        // 1. Unit Notes Cards (Units 1–5)
+        unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
                 <div class="p-6 space-y-3">
@@ -694,19 +225,79 @@
                     </div>
                     <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
                     <p class="text-slate-600 text-sm">${u.desc}</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-indigo-700 mr-1">Unit Q:</span>${u.unitQ}</p>
+                            <button type="button" id="uq-btn-${u.num}" onclick="toggleBox('uq-ans-${u.num}', 'uq-btn-${u.num}')" class="shrink-0 text-[11px] font-semibold text-indigo-700 hover:text-indigo-900 bg-white border border-indigo-200 px-2 py-1 rounded-lg transition">
+                                Answer
+                            </button>
+                        </div>
+                        <div id="uq-ans-${u.num}" class="hidden text-xs text-slate-700 bg-white border-l-2 border-indigo-500 pl-2.5 py-1.5 rounded-r">
+                            ${u.unitA}
+                        </div>
+                    </div>
                 </div>
                 <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-800 hover:text-amber-950 bg-amber-50 hover:bg-amber-100 px-3 py-2 rounded-lg transition">
-                        Revision Qs
-                    </a>
-                    <a href="${u.file}" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Unit Notes PDF
+                    <span class="text-xs font-mono text-slate-500 truncate" title="${u.notesFile}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${u.notesFile}</span>
+                    <a href="${u.notesFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                        Download Free
                     </a>
                 </div>
             </div>`;
         });
 
-        // 5. Paid Mock Exam Cards
+        // 2. Unit Revision Question Cards (Unit1-physics-revision-key.pdf .. Unit5-physics-revision-key.pdf)
+        unitsData.forEach(u => {
+            html += `
+            <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.revBadge}</span>
+                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
+                    <p class="text-slate-600 text-sm">${u.revDesc}</p>
+                    <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-emerald-800 mr-1">Revision Q:</span>${u.revQ}</p>
+                            <button type="button" id="rq-btn-${u.num}" onclick="toggleBox('rq-ans-${u.num}', 'rq-btn-${u.num}')" class="shrink-0 text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 bg-white border border-emerald-200 px-2 py-1 rounded-lg transition">
+                                Key
+                            </button>
+                        </div>
+                        <div id="rq-ans-${u.num}" class="hidden text-xs text-slate-700 bg-white border-l-2 border-emerald-600 pl-2.5 py-1.5 rounded-r">
+                            ${u.revA}
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs font-mono text-slate-500 truncate" title="${u.revFile}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${u.revFile}</span>
+                    <a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                        Revision Key
+                    </a>
+                </div>
+            </div>`;
+        });
+
+        // 3. Question Bank Card
+        html += `
+        <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
+            <div class="p-6 space-y-3">
+                <div class="flex justify-between items-start">
+                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Question Bank</span>
+                    <span class="text-xs text-slate-400 font-medium">All Units</span>
+                </div>
+                <h3 class="font-bold text-lg text-slate-900">Unit-Wise Important Board Questions & Numericals</h3>
+                <p class="text-slate-600 text-sm">Curated list of high-weightage conceptual questions, derivations, and numerical problem sets mapped directly to instructional guide revision lists.</p>
+            </div>
+            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> Practice Set</span>
+                <a href="important-questions.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                    Download Free
+                </a>
+            </div>
+        </div>`;
+
+        // 4. Paid Mock Exam Cards
         html += `
         <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden ring-1 ring-amber-500/30" data-category="mock">
             <div class="p-6 space-y-3">
@@ -768,7 +359,7 @@
 
     function switchTab(category) {
         activeCategory = category;
-        ['all', 'chapters', 'questions', 'units', 'mock'].forEach(cat => {
+        ['all', 'units', 'questions', 'mock'].forEach(cat => {
             const btn = document.getElementById(`btn-${cat}`);
             if (cat === category) {
                 btn.className = "px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
