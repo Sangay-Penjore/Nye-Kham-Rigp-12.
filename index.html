@@ -188,10 +188,9 @@
             sub: "Newtonian Mechanics",
             title: "Oscillations & Simple Harmonic Motion",
             desc: "Detailed unit notes covering periodic motion, SHM velocity/acceleration, energy conservation, simple pendulum, and resonance.",
-            testDesc: "Unit test and practice drills on SHM displacement, restoring springs, pendulums, and energy.",
+            testDesc: "Unit test and practice drills on SHM displacement, restoring springs, pendulums, and energy. Practice PDF coming soon.",
             revDesc: "Locked unit revision questions and answer key covering SHM kinematics, restoring force, pendulum periods, and resonance.",
             notesFile: "unit1-notes.pdf",
-            testFile: "unit1-physics-revision-key.pdf",
             revFile: "unit1-physics-revision-key.pdf",
             unitQ: "At what displacement from the equilibrium position is kinetic energy equal to potential energy in SHM of amplitude A?",
             unitA: "At x = ±A/√2.",
@@ -208,10 +207,9 @@
             sub: "Thermal & Fluids",
             title: "Fluid Mechanics & Kinetic Theory of Gases",
             desc: "Unit notes covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
-            testDesc: "Unit test and practice drills on excess pressure, continuity, Bernoulli's equation, and molecular kinetic theory.",
+            testDesc: "Unit test and practice drills on excess pressure, continuity, Bernoulli's equation, and molecular kinetic theory. Practice PDF coming soon.",
             revDesc: "Locked unit revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
             notesFile: "unit2-notes.pdf",
-            testFile: "unit2-physics-revision-key.pdf",
             revFile: "unit2-physics-revision-key.pdf",
             unitQ: "State Bernoulli's equation for steady, incompressible, non-viscous fluid flow.",
             unitA: "P + ½ρv² + ρgh = constant along a streamline.",
@@ -228,10 +226,9 @@
             sub: "Electricity & Magnetism",
             title: "Electrostatics, Capacitors & AC Circuits",
             desc: "Comprehensive unit notes on Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
-            testDesc: "Unit test and practice drills on electric flux, series/parallel capacitors, Kirchhoff's rules, and AC reactance.",
+            testDesc: "Unit test and practice drills on electric flux, series/parallel capacitors, Kirchhoff's rules, and AC reactance. Practice PDF coming soon.",
             revDesc: "Locked unit revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
             notesFile: "unit3-notes.pdf",
-            testFile: "unit3-physics-revision-key.pdf",
             revFile: "unit3-physics-revision-key.pdf",
             unitQ: "What is the total electric flux through a closed Gaussian surface enclosing net charge q?",
             unitA: "Φ_E = q / ε₀.",
@@ -248,10 +245,9 @@
             sub: "Waves & Optics",
             title: "Ray Optics, Wave Optics & Quantum Physics",
             desc: "Unit notes covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and Einstein's photoelectric effect.",
-            testDesc: "Unit test and practice drills on lens formula, double-slit fringe width, critical angle, and photoelectric energy.",
+            testDesc: "Unit test and practice drills on lens formula, double-slit fringe width, critical angle, and photoelectric energy. Practice PDF coming soon.",
             revDesc: "Locked unit revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
             notesFile: "unit4-notes.pdf",
-            testFile: "unit4-physics-revision-key.pdf",
             revFile: "unit4-physics-revision-key.pdf",
             unitQ: "How does Young's double-slit fringe width β = λD/d change if screen distance D is doubled?",
             unitA: "Fringe width β also doubles.",
@@ -268,10 +264,9 @@
             sub: "Nuclear & Space",
             title: "Particle Physics, Nuclear Energy & Satellites",
             desc: "Unit notes on the standard model, nanotechnology, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
-            testDesc: "Unit test and practice drills on binding energy, fission/fusion, escape speed, and satellite orbital periods.",
+            testDesc: "Unit test and practice drills on binding energy, fission/fusion, escape speed, and satellite orbital periods. Practice PDF coming soon.",
             revDesc: "Locked unit revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
             notesFile: "unit5-notes.pdf",
-            testFile: "unit5-physics-revision-key.pdf",
             revFile: "unit5-physics-revision-key.pdf",
             unitQ: "What is the main difference between nuclear fission and nuclear fusion?",
             unitA: "Fission splits a heavy nucleus into lighter nuclei; fusion combines light nuclei into a heavier nucleus.",
@@ -348,7 +343,7 @@
             </div>`;
         });
 
-        // 2. Unit Test / Practice Question Cards (Free Practice)
+        // 2. Unit Test / Practice Question Cards (No PDF until uploaded later)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-sky-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="tests">
@@ -373,9 +368,7 @@
                 </div>
                 <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
                     <span class="text-xs text-slate-500"><i class="fa-solid fa-clipboard-check mr-1 text-sky-600"></i> Unit ${u.num} Practice</span>
-                    <a href="${u.testFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Practice PDF
-                    </a>
+                    <span class="text-xs font-medium text-slate-400">PDF Uploading Soon</span>
                 </div>
             </div>`;
         });
@@ -478,115 +471,4 @@
         document.getElementById('unlockItemName').innerText = pendingUnlock.label;
         document.getElementById('unlockItemPrice').innerText = pendingUnlock.price;
         document.getElementById('unlockCodeInput').value = '';
-        document.getElementById('unlockError').classList.add('hidden');
-        document.getElementById('unlockModal').classList.remove('hidden');
-        document.getElementById('unlockModal').classList.add('flex');
-    }
-
-    function closeUnlockModal() {
-        document.getElementById('unlockModal').classList.remove('flex');
-        document.getElementById('unlockModal').classList.add('hidden');
-    }
-
-    function verifyUnlockCode() {
-        if (!pendingUnlock) return;
-        const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
-        const validUpper = pendingUnlock.validCodes.map(c => c.toUpperCase());
-
-        if (validUpper.includes(entered)) {
-            sessionStorage.setItem(pendingUnlock.storageKey, "true");
-            const fileToOpen = pendingUnlock.file;
-            closeUnlockModal();
-            buildAllCards();
-            window.open(fileToOpen, "_blank", "noopener,noreferrer");
-        } else {
-            document.getElementById('unlockError').classList.remove('hidden');
-        }
-    }
-
-    function payFromUnlockModal() {
-        if (!pendingUnlock) return;
-        const label = pendingUnlock.label;
-        const price = pendingUnlock.price;
-        closeUnlockModal();
-        openMBoBModal(label, price);
-    }
-
-    let activeCategory = 'all';
-
-    function updateVisibility() {
-        const query = document.getElementById('searchInput').value.toLowerCase().trim();
-        const cards = document.querySelectorAll('.resource-card');
-        let visibleCount = 0;
-
-        cards.forEach(card => {
-            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
-            const matchesQuery = !query || card.innerText.toLowerCase().includes(query);
-            const show = matchesCategory && matchesQuery;
-            card.style.display = show ? 'flex' : 'none';
-            if (show) visibleCount++;
-        });
-
-        const emptyState = document.getElementById('emptyState');
-        if (emptyState) {
-            emptyState.classList.toggle('hidden', visibleCount > 0);
-        }
-    }
-
-    function switchTab(category) {
-        activeCategory = category;
-        ['all', 'units', 'tests', 'questions', 'mock'].forEach(cat => {
-            const btn = document.getElementById("btn-" + cat);
-            if (!btn) return;
-            if (cat === category) {
-                btn.className = "px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
-            } else {
-                btn.className = "px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
-            }
-        });
-        updateVisibility();
-    }
-
-    function filterResources() {
-        updateVisibility();
-    }
-
-    function toggleBox(ansId, btnId) {
-        const ans = document.getElementById(ansId);
-        const btn = document.getElementById(btnId);
-        if (!ans || !btn) return;
-        const isHidden = ans.classList.contains('hidden');
-        ans.classList.toggle('hidden', !isHidden);
-        btn.innerText = isHidden ? 'Hide' : 'Show';
-    }
-
-    function openMBoBModal(name, price) {
-        document.getElementById('modalItemName').innerText = name;
-        document.getElementById('modalItemPrice').innerText = price;
-        document.getElementById('mbobModal').classList.remove('hidden');
-        document.getElementById('mbobModal').classList.add('flex');
-    }
-
-    function closeMBoBModal() {
-        document.getElementById('mbobModal').classList.remove('flex');
-        document.getElementById('mbobModal').classList.add('hidden');
-    }
-
-    function openRequestModal() {
-        document.getElementById('requestModal').classList.remove('hidden');
-        document.getElementById('requestModal').classList.add('flex');
-    }
-
-    function closeRequestModal() {
-        document.getElementById('requestModal').classList.remove('flex');
-        document.getElementById('requestModal').classList.add('hidden');
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', buildAllCards);
-    } else {
-        buildAllCards();
-    }
-</script>
-</body>
-</html>
+        document.getElementById('unlockError').classList.add
