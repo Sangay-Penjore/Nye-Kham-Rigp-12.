@@ -279,7 +279,11 @@
     let pendingUnlock = null;
 
     function isRevisionUnlocked(unitNum) {
-        return sessionStorage.getItem(`unlocked_rev_unit_${unitNum}`) === "true"; }  function isMockSolutionUnlocked(mockNum) { return sessionStorage.getItem(`unlocked_mock_sol_${mockNum}`) === "true";
+        return sessionStorage.getItem(`unlocked_rev_unit_${unitNum}`) === "true";
+    }
+
+    function isMockSolutionUnlocked(mockNum) {
+        return sessionStorage.getItem(`unlocked_mock_sol_${mockNum}`) === "true";
     }
 
     function buildAllCards() {
@@ -342,4 +346,184 @@
                         </div>
                     </div>
                 </div>
-                <div class="bg-slate-50 px-6 py-3 border-t border-slate-10
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-500"><i class="fa-solid ${unlocked ? 'fa-lock-open text-emerald-600' : 'fa-lock text-amber-600'} mr-1"></i> ${unlocked ? u.revFile : 'Paid Access'}</span>
+                    ${unlocked
+                        ? `<a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">Open Revision PDF</a>`
+                        : `<button type="button" onclick="openRevisionUnlock(${u.num})" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-lock"></i> Unlock Revision Key</button>`
+                    }
+                </div>
+            </div>`;
+        });
+
+        // 3. Mock Exam Cards (Free Questions + Paid/Locked Solutions)
+        mockPapersData.forEach(m => {
+            const solUnlocked = isMockSolutionUnlocked(m.num);
+            html += `
+            <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden ring-1 ring-amber-500/30" data-category="mock">
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-start gap-2">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Mock Questions Free</span>
+                        <span class="text-xs font-bold text-amber-600">Solutions: ${solUnlocked ? 'Unlocked' : `Nu. ${m.price}`}</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">${m.title}</h3>
+                    <p class="text-slate-600 text-sm">${m.desc}</p>
+                </div>
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <a href="${m.questionFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                        <i class="fa-regular fa-file-pdf mr-1"></i> Free Questions
+                    </a>
+                    ${solUnlocked
+                        ? `<a href="${m.solutionFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm"><i class="fa-solid fa-lock-open mr-1"></i> Open Solutions</a>`
+                        : `<button type="button" onclick="openMockSolutionUnlock(${m.num})" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-lock"></i> Unlock Solutions</button>`
+                    }
+                </div>
+            </div>`;
+        });
+
+        grid.innerHTML = html;
+        updateVisibility();
+    }
+
+    function openRevisionUnlock(unitNum) {
+        const u = unitsData.find(item => item.num === unitNum);
+        if (!u) return;
+        pendingUnlock = {
+            type: "revision",
+            id: u.num,
+            label: `Unit ${u.num} Revision Questions & Key`,
+            price: REVISION_PRICE_NU,
+            file: u.revFile,
+            validCodes: REVISION_CODES[u.num] || [],
+            storageKey: `unlocked_rev_unit_${u.num}`
+        };
+        showUnlockModal();
+    }
+
+    function openMockSolutionUnlock(mockNum) {
+        const m = mockPapersData.find(item => item.num === mockNum);
+        if (!m) return;
+        pendingUnlock = {
+            type: "mockSolution",
+            id: m.num,
+            label: `${m.title} — Solutions`,
+            price: m.price,
+            file: m.solutionFile,
+            validCodes: MOCK_SOLUTION_CODES[m.num] || [],
+            storageKey: `unlocked_mock_sol_${m.num}`
+        };
+        showUnlockModal();
+    }
+
+    function showUnlockModal() {
+        if (!pendingUnlock) return;
+        document.getElementById('unlockItemName').innerText = pendingUnlock.label;
+        document.getElementById('unlockItemPrice').innerText = pendingUnlock.price;
+        document.getElementById('unlockCodeInput').value = '';
+        document.getElementById('unlockError').classList.add('hidden');
+        document.getElementById('unlockModal').classList.remove('hidden');
+        document.getElementById('unlockModal').classList.add('flex');
+    }
+
+    function closeUnlockModal() {
+        document.getElementById('unlockModal').classList.remove('flex');
+        document.getElementById('unlockModal').classList.add('hidden');
+    }
+
+    function verifyUnlockCode() {
+        if (!pendingUnlock) return;
+        const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+        const validUpper = pendingUnlock.validCodes.map(c => c.toUpperCase());
+
+        if (validUpper.includes(entered)) {
+            sessionStorage.setItem(pendingUnlock.storageKey, "true");
+            const fileToOpen = pendingUnlock.file;
+            closeUnlockModal();
+            buildAllCards();
+            window.open(fileToOpen, "_blank", "noopener,noreferrer");
+        } else {
+            document.getElementById('unlockError').classList.remove('hidden');
+        }
+    }
+
+    function payFromUnlockModal() {
+        if (!pendingUnlock) return;
+        const label = pendingUnlock.label;
+        const price = pendingUnlock.price;
+        closeUnlockModal();
+        openMBoBModal(label, price);
+    }
+
+    let activeCategory = 'all';
+
+    function updateVisibility() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.resource-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+            const matchesQuery = !query || card.innerText.toLowerCase().includes(query);
+            const show = matchesCategory && matchesQuery;
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visibleCount++;
+        });
+
+        const emptyState = document.getElementById('emptyState');
+        if (emptyState) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+    }
+
+    function switchTab(category) {
+        activeCategory = category;
+        ['all', 'units', 'questions', 'mock'].forEach(cat => {
+            const btn = document.getElementById(`btn-${cat}`);
+            if (cat === category) {
+                btn.className = "px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
+            } else {
+                btn.className = "px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+            }
+        });
+        updateVisibility();
+    }
+
+    function filterResources() {
+        updateVisibility();
+    }
+
+    function toggleBox(ansId, btnId) {
+        const ans = document.getElementById(ansId);
+        const btn = document.getElementById(btnId);
+        if (!ans || !btn) return;
+        const isHidden = ans.classList.contains('hidden');
+        ans.classList.toggle('hidden', !isHidden);
+        btn.innerText = isHidden ? 'Hide' : 'Show';
+    }
+
+    function openMBoBModal(name, price) {
+        document.getElementById('modalItemName').innerText = name;
+        document.getElementById('modalItemPrice').innerText = price;
+        document.getElementById('mbobModal').classList.remove('hidden');
+        document.getElementById('mbobModal').classList.add('flex');
+    }
+
+    function closeMBoBModal() {
+        document.getElementById('mbobModal').classList.remove('flex');
+        document.getElementById('mbobModal').classList.add('hidden');
+    }
+
+    function openRequestModal() {
+        document.getElementById('requestModal').classList.remove('hidden');
+        document.getElementById('requestModal').classList.add('flex');
+    }
+
+    function closeRequestModal() {
+        document.getElementById('requestModal').classList.remove('flex');
+        document.getElementById('requestModal').classList.add('hidden');
+    }
+
+    buildAllCards();
+</script>
+</body>
+</html>
