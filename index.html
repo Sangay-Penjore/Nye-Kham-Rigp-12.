@@ -296,7 +296,6 @@
         if (!grid) return;
         let html = '';
 
-        // 1. Unit Notes Cards (Free)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
@@ -328,7 +327,6 @@
             </div>`;
         });
 
-        // 2. Unit Test / Practice Question Cards (Placeholder until content/PDF is added)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-sky-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="tests">
@@ -347,7 +345,6 @@
             </div>`;
         });
 
-        // 3. Locked Unit Revision Question Cards (Paid via MBoB / Access Code)
         unitsData.forEach(u => {
             const unlocked = isRevisionUnlocked(u.num);
             html += `
@@ -381,7 +378,6 @@
             </div>`;
         });
 
-        // 4. Mock Exam Cards (Free Questions + Paid/Locked Solutions)
         mockPapersData.forEach(m => {
             const solUnlocked = isMockSolutionUnlocked(m.num);
             html += `
