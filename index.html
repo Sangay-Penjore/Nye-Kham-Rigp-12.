@@ -35,14 +35,14 @@
         <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Class 12 Science • BHSEC & Cambridge Aligned</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Units</h2>
         <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Access unit study notes, locked unit revision question keys, free mock exam questions, and paid mock solutions unlocked via MBoB.
+            Access unit study notes, unit test & practice questions, locked unit revision question keys, free mock exam questions, and paid mock solutions unlocked via MBoB.
         </p>
         <div class="pt-4 max-w-md mx-auto">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-slate-400">
                     <i class="fa-solid fa-search"></i>
                 </span>
-                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search units, topics, revision Qs, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
+                <input type="text" id="searchInput" onkeyup="filterResources()" placeholder="Search units, topics, unit tests, revision Qs, or mock papers..." class="w-full pl-10 pr-4 py-3 bg-white text-slate-900 placeholder-slate-400 rounded-xl shadow-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-sm">
             </div>
         </div>
     </div>
@@ -56,6 +56,7 @@
         <div class="inline-flex bg-slate-200 p-1 rounded-xl text-sm font-medium whitespace-nowrap">
             <button onclick="switchTab('all')" id="btn-all" class="px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">All Resources</button>
             <button onclick="switchTab('units')" id="btn-units" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Notes</button>
+            <button onclick="switchTab('tests')" id="btn-tests" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Test / Practice Qs</button>
             <button onclick="switchTab('questions')" id="btn-questions" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Unit Revision Qs</button>
             <button onclick="switchTab('mock')" id="btn-mock" class="px-4 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Mock Papers & Solutions</button>
         </div>
@@ -182,75 +183,100 @@
         {
             num: 1,
             badge: "Unit 1 Notes",
+            testBadge: "Unit 1 Test / Practice",
             revBadge: "Unit 1 Revision Qs • Paid",
             sub: "Newtonian Mechanics",
             title: "Oscillations & Simple Harmonic Motion",
             desc: "Detailed unit notes covering periodic motion, SHM velocity/acceleration, energy conservation, simple pendulum, and resonance.",
+            testDesc: "Unit test and practice drills on SHM displacement, restoring springs, pendulums, and energy.",
             revDesc: "Locked unit revision questions and answer key covering SHM kinematics, restoring force, pendulum periods, and resonance.",
             notesFile: "unit1-notes.pdf",
+            testFile: "unit1-physics-revision-key.pdf",
             revFile: "unit1-physics-revision-key.pdf",
             unitQ: "At what displacement from the equilibrium position is kinetic energy equal to potential energy in SHM of amplitude A?",
             unitA: "At x = ±A/√2.",
+            testQ: "A spring-mass system with k = 200 N/m and m = 0.50 kg oscillates in SHM. Find its angular frequency ω.",
+            testA: "ω = √(k/m) = √(200 / 0.50) = √400 = 20 rad/s.",
             revQ: "A simple pendulum has a time period of 2.0 s where g = 9.8 m/s². Find its approximate length.",
             revA: "L = gT²/(4π²) = 9.8 × 4 / (4π²) ≈ 0.993 m."
         },
         {
             num: 2,
             badge: "Unit 2 Notes",
+            testBadge: "Unit 2 Test / Practice",
             revBadge: "Unit 2 Revision Qs • Paid",
             sub: "Thermal & Fluids",
             title: "Fluid Mechanics & Kinetic Theory of Gases",
             desc: "Unit notes covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
+            testDesc: "Unit test and practice drills on excess pressure, continuity, Bernoulli's equation, and molecular kinetic theory.",
             revDesc: "Locked unit revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
             notesFile: "unit2-notes.pdf",
+            testFile: "unit2-physics-revision-key.pdf",
             revFile: "unit2-physics-revision-key.pdf",
             unitQ: "State Bernoulli's equation for steady, incompressible, non-viscous fluid flow.",
             unitA: "P + ½ρv² + ρgh = constant along a streamline.",
+            testQ: "Water flows at 1.5 m/s through a pipe of area 4.0 × 10⁻⁴ m² into a narrower section of area 1.0 × 10⁻⁴ m². Find the new speed.",
+            testA: "v₂ = A₁v₁ / A₂ = (4.0 × 10⁻⁴ × 1.5) / (1.0 × 10⁻⁴) = 6.0 m/s.",
             revQ: "How does rms molecular speed change if absolute Kelvin temperature is multiplied by 4?",
             revA: "Since v_rms ∝ √T, the rms speed doubles (2×)."
         },
         {
             num: 3,
             badge: "Unit 3 Notes",
+            testBadge: "Unit 3 Test / Practice",
             revBadge: "Unit 3 Revision Qs • Paid",
             sub: "Electricity & Magnetism",
             title: "Electrostatics, Capacitors & AC Circuits",
             desc: "Comprehensive unit notes on Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
+            testDesc: "Unit test and practice drills on electric flux, series/parallel capacitors, Kirchhoff's rules, and AC reactance.",
             revDesc: "Locked unit revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
             notesFile: "unit3-notes.pdf",
+            testFile: "unit3-physics-revision-key.pdf",
             revFile: "unit3-physics-revision-key.pdf",
             unitQ: "What is the total electric flux through a closed Gaussian surface enclosing net charge q?",
             unitA: "Φ_E = q / ε₀.",
+            testQ: "Three identical 6 μF capacitors are connected in series. Find their equivalent capacitance.",
+            testA: "C_eq = C / n = 6 μF / 3 = 2 μF.",
             revQ: "What is the resonant angular frequency of a series LCR circuit?",
             revA: "ω₀ = 1 / √(LC), where X_L = X_C."
         },
         {
             num: 4,
             badge: "Unit 4 Notes",
+            testBadge: "Unit 4 Test / Practice",
             revBadge: "Unit 4 Revision Qs • Paid",
             sub: "Waves & Optics",
             title: "Ray Optics, Wave Optics & Quantum Physics",
             desc: "Unit notes covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and Einstein's photoelectric effect.",
+            testDesc: "Unit test and practice drills on lens formula, double-slit fringe width, critical angle, and photoelectric energy.",
             revDesc: "Locked unit revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
             notesFile: "unit4-notes.pdf",
+            testFile: "unit4-physics-revision-key.pdf",
             revFile: "unit4-physics-revision-key.pdf",
             unitQ: "How does Young's double-slit fringe width β = λD/d change if screen distance D is doubled?",
             unitA: "Fringe width β also doubles.",
+            testQ: "Find the optical power in dioptres of a converging lens with focal length f = +0.25 m.",
+            testA: "P = 1 / f = 1 / 0.25 = +4.0 D.",
             revQ: "Write Einstein's photoelectric equation for maximum photoelectron kinetic energy.",
             revA: "K_max = hf - φ₀ (or hf = φ₀ + eV_s)."
         },
         {
             num: 5,
             badge: "Unit 5 Notes",
+            testBadge: "Unit 5 Test / Practice",
             revBadge: "Unit 5 Revision Qs • Paid",
             sub: "Nuclear & Space",
             title: "Particle Physics, Nuclear Energy & Satellites",
             desc: "Unit notes on the standard model, nanotechnology, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
+            testDesc: "Unit test and practice drills on binding energy, fission/fusion, escape speed, and satellite orbital periods.",
             revDesc: "Locked unit revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
             notesFile: "unit5-notes.pdf",
+            testFile: "unit5-physics-revision-key.pdf",
             revFile: "unit5-physics-revision-key.pdf",
             unitQ: "What is the main difference between nuclear fission and nuclear fusion?",
             unitA: "Fission splits a heavy nucleus into lighter nuclei; fusion combines light nuclei into a heavier nucleus.",
+            testQ: "A nucleus has mass defect Δm = 0.020 u. Estimate its binding energy using 1 u ≈ 931.5 MeV.",
+            testA: "BE = 0.020 × 931.5 MeV = 18.63 MeV.",
             revQ: "How is escape speed v_e near Earth's surface related to orbital speed v_o just above the atmosphere?",
             revA: "v_e = √2 · v_o ≈ 1.414 v_o."
         }
@@ -290,6 +316,7 @@
         if (!grid) return;
         let html = '';
 
+        // 1. Unit Notes Cards (Free)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
@@ -321,6 +348,39 @@
             </div>`;
         });
 
+        // 2. Unit Test / Practice Question Cards (Free Practice)
+        unitsData.forEach(u => {
+            html += `
+            <div class="resource-card bg-white rounded-2xl border border-sky-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="tests">
+                <div class="p-6 space-y-3">
+                    <div class="flex justify-between items-start">
+                        <span class="bg-sky-100 text-sky-900 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.testBadge}</span>
+                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
+                    <p class="text-slate-600 text-sm">${u.testDesc}</p>
+                    <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-3 space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-sky-900 mr-1">Practice Q:</span>${u.testQ}</p>
+                            <button type="button" id="tq-btn-${u.num}" onclick="toggleBox('tq-ans-${u.num}', 'tq-btn-${u.num}')" class="shrink-0 text-[11px] font-semibold text-sky-900 hover:text-sky-950 bg-white border border-sky-200 px-2 py-1 rounded-lg transition">
+                                Solution
+                            </button>
+                        </div>
+                        <div id="tq-ans-${u.num}" class="hidden text-xs text-slate-700 bg-white border-l-2 border-sky-600 pl-2.5 py-1.5 rounded-r">
+                            ${u.testA}
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <span class="text-xs text-slate-500"><i class="fa-solid fa-clipboard-check mr-1 text-sky-600"></i> Unit ${u.num} Practice</span>
+                    <a href="${u.testFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-sky-700 hover:bg-sky-800 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+                        Practice PDF
+                    </a>
+                </div>
+            </div>`;
+        });
+
+        // 3. Locked Unit Revision Question Cards (Paid via MBoB / Access Code)
         unitsData.forEach(u => {
             const unlocked = isRevisionUnlocked(u.num);
             html += `
@@ -354,6 +414,7 @@
             </div>`;
         });
 
+        // 4. Mock Exam Cards (Free Questions + Paid/Locked Solutions)
         mockPapersData.forEach(m => {
             const solUnlocked = isMockSolutionUnlocked(m.num);
             html += `
@@ -474,7 +535,7 @@
 
     function switchTab(category) {
         activeCategory = category;
-        ['all', 'units', 'questions', 'mock'].forEach(cat => {
+        ['all', 'units', 'tests', 'questions', 'mock'].forEach(cat => {
             const btn = document.getElementById("btn-" + cat);
             if (!btn) return;
             if (cat === category) {
