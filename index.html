@@ -77,7 +77,7 @@
     </div>
 </footer>
 
-<!-- UNLOCK MODAL (FOR REVISION KEYS AND MOCK SOLUTIONS) -->
+<!-- UNLOCK MODAL -->
 <div id="unlockModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
         <div class="flex justify-between items-center border-b pb-3">
@@ -164,7 +164,6 @@
 </div>
 
 <script>
-    // Change these codes to your own secret codes before committing
     const REVISION_PRICE_NU = "20";
     const REVISION_CODES = {
         1: ["U1REV", "REVALL12"],
@@ -279,18 +278,18 @@
     let pendingUnlock = null;
 
     function isRevisionUnlocked(unitNum) {
-        return sessionStorage.getItem(`unlocked_rev_unit_${unitNum}`) === "true";
+        return sessionStorage.getItem("unlocked_rev_unit_" + unitNum) === "true";
     }
 
     function isMockSolutionUnlocked(mockNum) {
-        return sessionStorage.getItem(`unlocked_mock_sol_${mockNum}`) === "true";
+        return sessionStorage.getItem("unlocked_mock_sol_" + mockNum) === "true";
     }
 
     function buildAllCards() {
         const grid = document.getElementById('resourceGrid');
+        if (!grid) return;
         let html = '';
 
-        // 1. Unit Notes Cards (Free)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
@@ -322,15 +321,14 @@
             </div>`;
         });
 
-        // 2. Locked Unit Revision Question Cards (Paid via MBoB / Access Code)
         unitsData.forEach(u => {
             const unlocked = isRevisionUnlocked(u.num);
             html += `
             <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
                 <div class="p-6 space-y-3">
                     <div class="flex justify-between items-start">
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${unlocked ? `Unit ${u.num} Revision Qs • Unlocked` : u.revBadge}</span>
-                        <span class="text-xs font-bold text-amber-600">${unlocked ? 'Unlocked' : `Nu. ${REVISION_PRICE_NU}`}</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${unlocked ? "Unit " + u.num + " Revision Qs • Unlocked" : u.revBadge}</span>
+                        <span class="text-xs font-bold text-amber-600">${unlocked ? "Unlocked" : "Nu. " + REVISION_PRICE_NU}</span>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
                     <p class="text-slate-600 text-sm">${u.revDesc}</p>
@@ -347,7 +345,7 @@
                     </div>
                 </div>
                 <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs text-slate-500"><i class="fa-solid ${unlocked ? 'fa-lock-open text-emerald-600' : 'fa-lock text-amber-600'} mr-1"></i> ${unlocked ? u.revFile : 'Paid Access'}</span>
+                    <span class="text-xs text-slate-500"><i class="fa-solid ${unlocked ? "fa-lock-open text-emerald-600" : "fa-lock text-amber-600"} mr-1"></i> ${unlocked ? u.revFile : "Paid Access"}</span>
                     ${unlocked
                         ? `<a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">Open Revision PDF</a>`
                         : `<button type="button" onclick="openRevisionUnlock(${u.num})" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-lock"></i> Unlock Revision Key</button>`
@@ -356,7 +354,6 @@
             </div>`;
         });
 
-        // 3. Mock Exam Cards (Free Questions + Paid/Locked Solutions)
         mockPapersData.forEach(m => {
             const solUnlocked = isMockSolutionUnlocked(m.num);
             html += `
@@ -364,7 +361,7 @@
                 <div class="p-6 space-y-3">
                     <div class="flex justify-between items-start gap-2">
                         <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Mock Questions Free</span>
-                        <span class="text-xs font-bold text-amber-600">Solutions: ${solUnlocked ? 'Unlocked' : `Nu. ${m.price}`}</span>
+                        <span class="text-xs font-bold text-amber-600">Solutions: ${solUnlocked ? "Unlocked" : "Nu. " + m.price}</span>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900">${m.title}</h3>
                     <p class="text-slate-600 text-sm">${m.desc}</p>
@@ -391,11 +388,11 @@
         pendingUnlock = {
             type: "revision",
             id: u.num,
-            label: `Unit ${u.num} Revision Questions & Key`,
+            label: "Unit " + u.num + " Revision Questions & Key",
             price: REVISION_PRICE_NU,
             file: u.revFile,
             validCodes: REVISION_CODES[u.num] || [],
-            storageKey: `unlocked_rev_unit_${u.num}`
+            storageKey: "unlocked_rev_unit_" + u.num
         };
         showUnlockModal();
     }
@@ -406,11 +403,11 @@
         pendingUnlock = {
             type: "mockSolution",
             id: m.num,
-            label: `${m.title} — Solutions`,
+            label: m.title + " — Solutions",
             price: m.price,
             file: m.solutionFile,
             validCodes: MOCK_SOLUTION_CODES[m.num] || [],
-            storageKey: `unlocked_mock_sol_${m.num}`
+            storageKey: "unlocked_mock_sol_" + m.num
         };
         showUnlockModal();
     }
@@ -478,7 +475,8 @@
     function switchTab(category) {
         activeCategory = category;
         ['all', 'units', 'questions', 'mock'].forEach(cat => {
-            const btn = document.getElementById(`btn-${cat}`);
+            const btn = document.getElementById("btn-" + cat);
+            if (!btn) return;
             if (cat === category) {
                 btn.className = "px-4 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition";
             } else {
@@ -523,7 +521,11 @@
         document.getElementById('requestModal').classList.add('hidden');
     }
 
-    buildAllCards();
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', buildAllCards);
+    } else {
+        buildAllCards();
+    }
 </script>
 </body>
 </html>
