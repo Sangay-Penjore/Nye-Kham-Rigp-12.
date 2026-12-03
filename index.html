@@ -35,7 +35,7 @@
         <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Class 12 Science • BHSEC & Cambridge Aligned</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Units</h2>
         <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Access unit study notes, unit revision question keys, question banks, and MBoB-verified mock exam papers across all 5 units.
+            Access unit study notes, unit revision question keys, and MBoB-verified mock exam papers across all 5 units.
         </p>
         <div class="pt-4 max-w-md mx-auto">
             <div class="relative">
@@ -156,7 +156,7 @@
             title: "Fluid Mechanics & Kinetic Theory of Gases",
             desc: "Unit notes covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
             revDesc: "Unit 2 revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
-            notesFile: "unit2-physics-revision-key.pdf",
+            notesFile: "unit2-notes.pdf",
             revFile: "unit2-physics-revision-key.pdf",
             unitQ: "State Bernoulli's equation for steady, incompressible, non-viscous fluid flow.",
             unitA: "P + ½ρv² + ρgh = constant along a streamline.",
@@ -171,7 +171,7 @@
             title: "Electrostatics, Capacitors & AC Circuits",
             desc: "Comprehensive unit notes on Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
             revDesc: "Unit 3 revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
-            notesFile: "unit3-physics-revision-key.pdf",
+            notesFile: "unit3-notes.pdf",
             revFile: "unit3-physics-revision-key.pdf",
             unitQ: "What is the total electric flux through a closed Gaussian surface enclosing net charge q?",
             unitA: "Φ_E = q / ε₀.",
@@ -186,7 +186,7 @@
             title: "Ray Optics, Wave Optics & Quantum Physics",
             desc: "Unit notes covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and Einstein's photoelectric effect.",
             revDesc: "Unit 4 revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
-            notesFile: "unit4-physics-revision-key.pdf",
+            notesFile: "unit4-notes.pdf",
             revFile: "unit4-physics-revision-key.pdf",
             unitQ: "How does Young's double-slit fringe width β = λD/d change if screen distance D is doubled?",
             unitA: "Fringe width β also doubles.",
@@ -201,7 +201,7 @@
             title: "Particle Physics, Nuclear Energy & Satellites",
             desc: "Unit notes on the standard model, nanotechnology, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
             revDesc: "Unit 5 revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
-            notesFile: "unit5-physics-revision-key.pdf",
+            notesFile: "unit5-notes.pdf",
             revFile: "unit5-physics-revision-key.pdf",
             unitQ: "What is the main difference between nuclear fission and nuclear fusion?",
             unitA: "Fission splits a heavy nucleus into lighter nuclei; fusion combines light nuclei into a heavier nucleus.",
@@ -214,7 +214,7 @@
         const grid = document.getElementById('resourceGrid');
         let html = '';
 
-        // 1. Unit Notes Cards (Units 1–5)
+        // 1. Unit Notes Cards (unit1-notes.pdf .. unit5-notes.pdf)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
@@ -278,26 +278,7 @@
             </div>`;
         });
 
-        // 3. Question Bank Card
-        html += `
-        <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
-            <div class="p-6 space-y-3">
-                <div class="flex justify-between items-start">
-                    <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">Question Bank</span>
-                    <span class="text-xs text-slate-400 font-medium">All Units</span>
-                </div>
-                <h3 class="font-bold text-lg text-slate-900">Unit-Wise Important Board Questions & Numericals</h3>
-                <p class="text-slate-600 text-sm">Curated list of high-weightage conceptual questions, derivations, and numerical problem sets mapped directly to instructional guide revision lists.</p>
-            </div>
-            <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between">
-                <span class="text-xs text-slate-500"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> unit1-physics-revision-key.pdf</span>
-                <a href="unit1-physics-revision-key.pdf" target="_blank" rel="noopener noreferrer" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                    Download Free
-                </a>
-            </div>
-        </div>`;
-
-        // 4. Paid Mock Exam Cards
+        // 3. Paid Mock Exam Cards
         html += `
         <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden ring-1 ring-amber-500/30" data-category="mock">
             <div class="p-6 space-y-3">
