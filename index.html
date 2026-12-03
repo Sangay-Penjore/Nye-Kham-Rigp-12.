@@ -35,7 +35,7 @@
         <span class="bg-indigo-700/80 text-yellow-300 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Class 12 Science • BHSEC & Cambridge Aligned</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Master Your Class 12 Physics Units</h2>
         <p class="text-indigo-100 text-sm sm:text-base max-w-xl mx-auto">
-            Access unit study notes, unit revision question keys, and MBoB-verified mock exam papers across all 5 units.
+            Access unit study notes, locked unit revision question keys (unlocked after MBoB payment), and mock exam papers across all 5 units.
         </p>
         <div class="pt-4 max-w-md mx-auto">
             <div class="relative">
@@ -77,6 +77,38 @@
     </div>
 </footer>
 
+<!-- REVISION UNLOCK MODAL -->
+<div id="unlockModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+        <div class="flex justify-between items-center border-b pb-3">
+            <h3 class="font-bold text-lg text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-lock text-amber-600"></i> Locked Unit Revision Key
+            </h3>
+            <button onclick="closeUnlockModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+        </div>
+        <div class="space-y-3 text-sm text-slate-600">
+            <p>Resource: <b id="unlockItemName" class="text-slate-900"></b></p>
+            <p>Access Fee: <b id="unlockItemPrice" class="text-amber-600 font-bold"></b> Nu.</p>
+            <p class="text-xs text-slate-500">Pay via MBoB and send your screenshot on WhatsApp to receive the access code.</p>
+
+            <div class="space-y-2 pt-1">
+                <label for="unlockCodeInput" class="block font-medium text-slate-700 text-xs">Enter Access Code</label>
+                <input type="text" id="unlockCodeInput" placeholder="Enter code from WhatsApp..." class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm uppercase">
+                <p id="unlockError" class="hidden text-xs text-red-600 font-medium">Invalid access code. Please check your code or pay via MBoB below.</p>
+                <button type="button" onclick="verifyUnlockCode()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl transition shadow-sm">
+                    Unlock & Open PDF
+                </button>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+                <button type="button" onclick="payFromUnlockModal()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold py-2.5 rounded-xl transition shadow-sm flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-qrcode"></i> Pay via MBoB to Get Code
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- MBOB PAYMENT MODAL -->
 <div id="mbobModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
@@ -99,7 +131,7 @@
             </div>
 
             <div class="space-y-1">
-                <label class="block font-medium text-slate-700 text-xs">Send payment screenshot & get password via WhatsApp:</label>
+                <label class="block font-medium text-slate-700 text-xs">Send payment screenshot & get access code via WhatsApp:</label>
                 <a href="https://wa.me/97517468982" target="_blank" rel="noopener noreferrer" class="block w-full bg-emerald-600 hover:bg-emerald-700 text-white text-center font-semibold py-2.5 rounded-xl transition shadow-sm text-sm">
                     <i class="fa-brands fa-whatsapp mr-1.5"></i> Send Screenshot on WhatsApp
                 </a>
@@ -132,15 +164,25 @@
 </div>
 
 <script>
+    // Change these codes to your own secret codes before committing
+    const REVISION_PRICE_NU = "30";
+    const REVISION_CODES = {
+        1: ["U1REV", "REVALL12"],
+        2: ["U2REV", "REVALL12"],
+        3: ["U3REV", "REVALL12"],
+        4: ["U4REV", "REVALL12"],
+        5: ["U5REV", "REVALL12"]
+    };
+
     const unitsData = [
         {
             num: 1,
             badge: "Unit 1 Notes",
-            revBadge: "Unit 1 Revision Qs",
+            revBadge: "Unit 1 Revision Qs • Paid",
             sub: "Newtonian Mechanics",
             title: "Oscillations & Simple Harmonic Motion",
             desc: "Detailed unit notes covering periodic motion, SHM velocity/acceleration, energy conservation, simple pendulum, and resonance.",
-            revDesc: "Unit 1 revision questions and answer key covering SHM kinematics, restoring force, pendulum periods, and resonance.",
+            revDesc: "Locked unit revision questions and answer key covering SHM kinematics, restoring force, pendulum periods, and resonance.",
             notesFile: "unit1-notes.pdf",
             revFile: "unit1-physics-revision-key.pdf",
             unitQ: "At what displacement from the equilibrium position is kinetic energy equal to potential energy in SHM of amplitude A?",
@@ -151,11 +193,11 @@
         {
             num: 2,
             badge: "Unit 2 Notes",
-            revBadge: "Unit 2 Revision Qs",
+            revBadge: "Unit 2 Revision Qs • Paid",
             sub: "Thermal & Fluids",
             title: "Fluid Mechanics & Kinetic Theory of Gases",
             desc: "Unit notes covering surface tension, viscosity, Bernoulli's equation, ideal gas postulates, rms speed, and pressure interpretation.",
-            revDesc: "Unit 2 revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
+            revDesc: "Locked unit revision questions and answer key covering capillarity, excess pressure, continuity/Bernoulli's principle, and gas kinetic theory.",
             notesFile: "unit2-notes.pdf",
             revFile: "unit2-physics-revision-key.pdf",
             unitQ: "State Bernoulli's equation for steady, incompressible, non-viscous fluid flow.",
@@ -166,11 +208,11 @@
         {
             num: 3,
             badge: "Unit 3 Notes",
-            revBadge: "Unit 3 Revision Qs",
+            revBadge: "Unit 3 Revision Qs • Paid",
             sub: "Electricity & Magnetism",
             title: "Electrostatics, Capacitors & AC Circuits",
             desc: "Comprehensive unit notes on Coulomb's law, electric flux, capacitors, Faraday's laws, self/mutual induction, Kirchhoff's laws, and LCR circuits.",
-            revDesc: "Unit 3 revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
+            revDesc: "Locked unit revision questions and answer key covering Gauss's law, dielectrics, Kirchhoff's rules, electromagnetic induction, and AC resonance.",
             notesFile: "unit3-notes.pdf",
             revFile: "unit3-physics-revision-key.pdf",
             unitQ: "What is the total electric flux through a closed Gaussian surface enclosing net charge q?",
@@ -181,11 +223,11 @@
         {
             num: 4,
             badge: "Unit 4 Notes",
-            revBadge: "Unit 4 Revision Qs",
+            revBadge: "Unit 4 Revision Qs • Paid",
             sub: "Waves & Optics",
             title: "Ray Optics, Wave Optics & Quantum Physics",
             desc: "Unit notes covering spherical mirrors, lenses, Huygens' principle, Young's double-slit interference, diffraction, and Einstein's photoelectric effect.",
-            revDesc: "Unit 4 revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
+            revDesc: "Locked unit revision questions and answer key covering lens maker's formula, interference/diffraction fringe spacing, and photoelectric/de Broglie relations.",
             notesFile: "unit4-notes.pdf",
             revFile: "unit4-physics-revision-key.pdf",
             unitQ: "How does Young's double-slit fringe width β = λD/d change if screen distance D is doubled?",
@@ -196,11 +238,11 @@
         {
             num: 5,
             badge: "Unit 5 Notes",
-            revBadge: "Unit 5 Revision Qs",
+            revBadge: "Unit 5 Revision Qs • Paid",
             sub: "Nuclear & Space",
             title: "Particle Physics, Nuclear Energy & Satellites",
             desc: "Unit notes on the standard model, nanotechnology, mass defect, binding energy, nuclear fission/fusion, and orbital mechanics.",
-            revDesc: "Unit 5 revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
+            revDesc: "Locked unit revision questions and answer key covering particle/nanophysics, mass defect/binding energy, fission/fusion, and satellite/escape speeds.",
             notesFile: "unit5-notes.pdf",
             revFile: "unit5-physics-revision-key.pdf",
             unitQ: "What is the main difference between nuclear fission and nuclear fusion?",
@@ -210,11 +252,17 @@
         }
     ];
 
+    let pendingUnlockUnit = null;
+
+    function isUnitUnlocked(unitNum) {
+        return sessionStorage.getItem(`unlocked_rev_unit_${unitNum}`) === "true";
+    }
+
     function buildAllCards() {
         const grid = document.getElementById('resourceGrid');
         let html = '';
 
-        // 1. Unit Notes Cards (unit1-notes.pdf .. unit5-notes.pdf)
+        // 1. Unit Notes Cards (Free)
         unitsData.forEach(u => {
             html += `
             <div class="resource-card bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="units">
@@ -246,20 +294,21 @@
             </div>`;
         });
 
-        // 2. Unit Revision Question Cards (unit1-physics-revision-key.pdf .. unit5-physics-revision-key.pdf)
+        // 2. Locked Unit Revision Question Cards (Paid via MBoB / Access Code)
         unitsData.forEach(u => {
+            const unlocked = isUnitUnlocked(u.num);
             html += `
             <div class="resource-card bg-white rounded-2xl border border-emerald-200 shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden" data-category="questions">
                 <div class="p-6 space-y-3">
                     <div class="flex justify-between items-start">
-                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${u.revBadge}</span>
-                        <span class="text-xs text-slate-400 font-medium">${u.sub}</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wider">${unlocked ? `Unit ${u.num} Revision Qs • Unlocked` : u.revBadge}</span>
+                        <span class="text-xs font-bold text-amber-600">${unlocked ? 'Unlocked' : `Nu. ${REVISION_PRICE_NU}`}</span>
                     </div>
                     <h3 class="font-bold text-lg text-slate-900">${u.title}</h3>
                     <p class="text-slate-600 text-sm">${u.revDesc}</p>
                     <div class="bg-emerald-50/60 border border-emerald-100 rounded-xl p-3 space-y-1.5">
                         <div class="flex items-start justify-between gap-2">
-                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-emerald-800 mr-1">Revision Q:</span>${u.revQ}</p>
+                            <p class="text-xs font-medium text-slate-800"><span class="font-bold text-emerald-800 mr-1">Sample Revision Q:</span>${u.revQ}</p>
                             <button type="button" id="rq-btn-${u.num}" onclick="toggleBox('rq-ans-${u.num}', 'rq-btn-${u.num}')" class="shrink-0 text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 bg-white border border-emerald-200 px-2 py-1 rounded-lg transition">
                                 Key
                             </button>
@@ -270,10 +319,11 @@
                     </div>
                 </div>
                 <div class="bg-slate-50 px-6 py-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <span class="text-xs font-mono text-slate-500 truncate" title="${u.revFile}"><i class="fa-regular fa-file-pdf mr-1 text-red-500"></i> ${u.revFile}</span>
-                    <a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">
-                        Revision Key
-                    </a>
+                    <span class="text-xs text-slate-500"><i class="fa-solid ${unlocked ? 'fa-lock-open text-emerald-600' : 'fa-lock text-amber-600'} mr-1"></i> ${unlocked ? u.revFile : 'Paid Access'}</span>
+                    ${unlocked
+                        ? `<a href="${u.revFile}" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm">Open Revision PDF</a>`
+                        : `<button type="button" onclick="openUnlockModal(${u.num})" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-slate-900 text-xs font-semibold px-4 py-2 rounded-lg transition shadow-sm flex items-center gap-1.5"><i class="fa-solid fa-lock"></i> Unlock Revision Key</button>`
+                    }
                 </div>
             </div>`;
         });
@@ -315,6 +365,47 @@
         </div>`;
 
         grid.innerHTML = html;
+        updateVisibility();
+    }
+
+    function openUnlockModal(unitNum) {
+        const u = unitsData.find(item => item.num === unitNum);
+        if (!u) return;
+        pendingUnlockUnit = u;
+        document.getElementById('unlockItemName').innerText = `Unit ${u.num} Revision Questions & Key`;
+        document.getElementById('unlockItemPrice').innerText = REVISION_PRICE_NU;
+        document.getElementById('unlockCodeInput').value = '';
+        document.getElementById('unlockError').classList.add('hidden');
+        document.getElementById('unlockModal').classList.remove('hidden');
+        document.getElementById('unlockModal').classList.add('flex');
+    }
+
+    function closeUnlockModal() {
+        document.getElementById('unlockModal').classList.remove('flex');
+        document.getElementById('unlockModal').classList.add('hidden');
+    }
+
+    function verifyUnlockCode() {
+        if (!pendingUnlockUnit) return;
+        const entered = document.getElementById('unlockCodeInput').value.trim().toUpperCase();
+        const validCodes = (REVISION_CODES[pendingUnlockUnit.num] || []).map(c => c.toUpperCase());
+
+        if (validCodes.includes(entered)) {
+            sessionStorage.setItem(`unlocked_rev_unit_${pendingUnlockUnit.num}`, "true");
+            const fileToOpen = pendingUnlockUnit.revFile;
+            closeUnlockModal();
+            buildAllCards();
+            window.open(fileToOpen, "_blank", "noopener,noreferrer");
+        } else {
+            document.getElementById('unlockError').classList.remove('hidden');
+        }
+    }
+
+    function payFromUnlockModal() {
+        if (!pendingUnlockUnit) return;
+        const label = `Unit ${pendingUnlockUnit.num} Revision Questions & Key`;
+        closeUnlockModal();
+        openMBoBModal(label, REVISION_PRICE_NU);
     }
 
     let activeCategory = 'all';
